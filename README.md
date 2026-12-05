@@ -182,14 +182,14 @@ start failing, highlighting the fix, so you can consider the implications.
 For example, instead of writing
 
 ```java
-assertThat(findBooks("unknown author"),
+assertThat(store.findBooks("unknown author"),
         is(nullValue())); // should be empty
 ```
 
 you can write
 
 ```java
-assertThat(findBooks("unknown author"),
+assertThat(store.findBooks("unknown author"),
         ideally(is(empty()))
         .butCurrently(is(nullValue())));
 ```
