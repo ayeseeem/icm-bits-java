@@ -5,12 +5,36 @@ import static org.hamcrest.CoreMatchers.not;
 
 import org.hamcrest.Matcher;
 
+/**
+ * Provides static helper methods for testing (and documenting) ideal
+ * ({@link #ideally}) and current ({@link #currently}) behaviour. The name
+ * {@code CharacterizationMatcher} is because this is related to the idea of the
+ * {@link Characterization} annotation.
+ */
 public class CharacterizationMatcher {
 
+    /**
+     * Creates a matcher for the ideal behaviour.
+     *
+     * @param <T>
+     *            The type of the ideal result
+     * @param ideal
+     *            a matcher for the ideal behaviour
+     * @return a matcher for the ideal behaviour
+     */
     public static <T> CurrentMatcherBuilder<T> ideally(Matcher<? super T> ideal) {
         return new CurrentMatcherBuilder<>(ideal);
     }
 
+    /**
+     * Creates a matcher for the current behaviour.
+     *
+     * @param <T>
+     *            The type of the current result
+     * @param current
+     *            a matcher for the current behaviour
+     * @return a matcher for the current behaviour
+     */
     public static <T> IdealMatcherBuilder<T> currently(Matcher<? super T> current) {
         return new IdealMatcherBuilder<>(current);
     }
