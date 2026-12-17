@@ -58,7 +58,7 @@ public class CharacterizationMatcherExampleTest {
             return null;
         }
 
-        public void fix() {
+        void fix() {
             isFixed = true;
         }
 

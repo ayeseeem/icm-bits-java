@@ -42,7 +42,7 @@ public class CharacterizationMatcher {
     public static class CurrentMatcherBuilder<T> {
         private final Matcher<? super T> ideal;
 
-        public CurrentMatcherBuilder(Matcher<? super T> ideal) {
+        private CurrentMatcherBuilder(Matcher<? super T> ideal) {
             this.ideal = ideal;
         }
 
@@ -55,7 +55,7 @@ public class CharacterizationMatcher {
     public static class IdealMatcherBuilder<T> {
         private final Matcher<? super T> current;
 
-        public IdealMatcherBuilder(Matcher<? super T> current) {
+        private IdealMatcherBuilder(Matcher<? super T> current) {
             this.current = current;
         }
 
