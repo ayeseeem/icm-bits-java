@@ -39,7 +39,7 @@ public class ListSupport {
     }
 
     /**
-     * Creates an empty list in a more expressive way than using {@code listOf()}
+     * Creates an empty {@link List} in a more expressive way than using {@code listOf()}
      * ({@link #listOf(Object...)} with no arguments). If modifiability is
      * significant, use {@link #initiallyEmptyList()} or {@link #alwaysEmptyList()}.
      *
