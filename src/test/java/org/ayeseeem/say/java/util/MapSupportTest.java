@@ -1,11 +1,17 @@
 package org.ayeseeem.say.java.util;
 
+import static org.ayeseeem.say.java.util.DummyValue.dummy;
+import static org.ayeseeem.say.java.util.MapSupport.alwaysEmptyMap;
+import static org.ayeseeem.say.java.util.MapSupport.emptyMap;
+import static org.ayeseeem.say.java.util.MapSupport.initiallyEmptyMap;
 import static org.ayeseeem.say.java.util.MapSupport.insertionOrderedMap;
 import static org.ayeseeem.say.java.util.MapSupport.keySortedMap;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.instanceOf;
+import static org.hamcrest.Matchers.not;
 
 import java.util.AbstractMap.SimpleEntry;
 import java.util.HashMap;
@@ -19,6 +25,92 @@ import java.util.TreeMap;
 import org.junit.Test;
 
 public class MapSupportTest {
+
+    @Test
+    public void testEmptyMap() {
+        assertThat(emptyMap().entrySet(), is(empty()));
+    }
+
+    @Test
+    public void testEmptyMap_ArbitraryType() {
+        Map<Object, Object> emptyMap = emptyMap();
+        assertThat(emptyMap.entrySet(), is(empty()));
+    }
+
+    @Test
+    public void testEmptyMap_Modifiability_Matches_Simple_HashMap() {
+        Map<Integer, String> defaultMap = new HashMap<>();
+        try {
+            defaultMap.put(123, "abc");
+        } catch (UnsupportedOperationException possible) {
+            // might be unmodifiable
+        }
+
+        Map<Integer, String> emptyMap = emptyMap();
+        try {
+            emptyMap.put(123, "abc");
+        } catch (UnsupportedOperationException possible) {
+            // might be unmodifiable
+        }
+
+        assertThat(defaultMap, is(emptyMap));
+    }
+
+    @Test
+    public void testAlwaysEmptyMap() {
+        assertThat(alwaysEmptyMap().entrySet(), is(empty()));
+    }
+
+    @Test
+    public void testAlwaysEmptyMap_ArbitraryType() {
+        Map<Integer, String> alwaysEmptyMap = alwaysEmptyMap();
+        assertThat(alwaysEmptyMap.entrySet(), is(empty()));
+    }
+
+    @Test(expected = UnsupportedOperationException.class)
+    public void testAlwaysEmptyMap_CreatesStructurallyUnmodifiableMap_CannotAddElement() {
+        Map<Integer, String> alwaysEmptyMap = alwaysEmptyMap();
+
+        alwaysEmptyMap.put(123, "abc");
+    }
+
+    @Test
+    public void testInitiallyEmptyMap() {
+        assertThat(initiallyEmptyMap().entrySet(), is(empty()));
+    }
+
+    @Test
+    public void testInitiallyEmptyMap_CreatesStructurallyModifiableMap() {
+        Map<Integer, String> map = initiallyEmptyMap();
+
+        map.put(123, "abc");
+        assertThat(map.entrySet(), is((not(empty()))));
+        assertThat(map.keySet(), contains(123));
+        assertThat(map.values(), contains("abc"));
+    }
+
+    @Test
+    public void testInitiallyEmptyMap_ArbitraryType() {
+        Map<Integer, DummyValue> map = initiallyEmptyMap();
+
+        map.put(123, dummy(1));
+        assertThat(map.entrySet(), is((not(empty()))));
+        assertThat(map.keySet(), contains(123));
+        assertThat(map.values(), contains(dummy(1)));
+    }
+
+    @Test
+    public void testInitiallyEmptyMap_CreatesMapWhereElementsCanBeModified() {
+        Map<Integer, String> map = initiallyEmptyMap();
+
+        map.put(111, "abc");
+        assertThat(map.keySet(), contains(111));
+        assertThat(map.values(), contains("abc"));
+
+        map.put(111, "new entry");
+        assertThat(map.keySet(), contains(111));
+        assertThat(map.values(), contains("new entry"));
+    }
 
     @Test
     public void testKeySortedMap_KeysAreSorted() {
