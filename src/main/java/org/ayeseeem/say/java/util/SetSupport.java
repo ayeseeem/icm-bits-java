@@ -138,8 +138,8 @@ public class SetSupport {
     }
 
     /**
-     * Creates an empty, modifiable {@code Set} where iteration order is insertion
-     * order.
+     * Creates a modifiable {@code Set} from the members, where iteration order is
+     * insertion order.
      * <p>
      * This is a descriptive convenience method. It creates a {@link LinkedHashSet},
      * but the method describes <em>why</em> this type of set is being chosen. The
