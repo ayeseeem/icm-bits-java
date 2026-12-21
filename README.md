@@ -252,6 +252,7 @@ TODOs
 
 - [ ] Extend methods: allow `listOf(aCollection, andItem1, andItem2)`
   and similar for `setOf()`.
+- [ ] Make something like my `ContainedItem` - `ContainedCollection`? to allow `.containsSubList()`
 - [ ] Helpers
   - Is there a way to write a helper that has no JUnit dependency, so our
     code is dependency free?
