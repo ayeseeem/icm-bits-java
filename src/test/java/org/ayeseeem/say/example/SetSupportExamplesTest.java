@@ -16,7 +16,7 @@ import org.junit.Test;
 public class SetSupportExamplesTest {
 
     @Test
-    public void testListOfExample() {
+    public void testSetOfExample() {
         Set<Month> latinNumberedMonths = setOf(SEPTEMBER, OCTOBER, NOVEMBER, DECEMBER);
 
         assertThat(latinNumberedMonths, containsInAnyOrder(SEPTEMBER, OCTOBER, NOVEMBER, DECEMBER));
