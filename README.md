@@ -47,7 +47,7 @@ for more details.
 )
 
 
-### Explain your choice of `Map` ###
+### Explain your choice of `Map` or `Set` ###
 
 Clearer ways of expressing why you have chosen a particular `Map`
 *implementation*. Which expresses more clearly and directly what is being done?:
@@ -68,6 +68,21 @@ There are also helpers to create empty maps - see below.
 [`MapSupport.java`](src/main/java/org/ayeseeem/say/java/util/MapSupport.java)
 and
 [`MapSupportExamplesTest.java`](src/test/java/org/ayeseeem/say/example/MapSupportExamplesTest.java)
+for more details.
+)
+
+Similarly, there are clearer ways of expressing why you have chosen a particular `Set`
+*implementation*.
+For example:
+
+```java
+guesses = insertionOrderedSetOf(9, 1, 3);
+```
+
+(See
+[`SetSupport.java`](src/main/java/org/ayeseeem/say/java/util/SetSupport.java)
+and
+[`SetSupportExamplesTest.java`](src/test/java/org/ayeseeem/say/example/SetSupportExamplesTest.java)
 for more details.
 )
 
