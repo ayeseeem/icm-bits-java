@@ -13,6 +13,7 @@ import static org.hamcrest.Matchers.containsInAnyOrder;
 import java.time.Month;
 import java.util.Set;
 
+import org.ayeseeem.say.java.util.SetSupport;
 import org.junit.Test;
 
 public class SetSupportExamplesTest {
@@ -26,9 +27,20 @@ public class SetSupportExamplesTest {
 
     @Test
     public void testInsertionOrderedSetOfExample_ItemsAreInInitialConstructionOrder() {
-        Set<Integer> guesses = insertionOrderedSetOf(8, 4, 8, 2);
+        Set<Integer> guesses = insertionOrderedSetOf(8, 2, 8, 4);
 
-        assertThat(guesses, contains(8, 4, 2));
+        assertThat(guesses, contains(8, 2, 4));
+    }
+
+    @Test
+    public void testInsertionOrderedSetExample_ItemsAreInInitialInsertionOrder() {
+        Set<Integer> guesses = SetSupport.insertionOrderedSet();
+        guesses.add(8);
+        guesses.add(2);
+        guesses.add(8);
+        guesses.add(4);
+
+        assertThat(guesses, contains(8, 2, 4));
     }
 
 }

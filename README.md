@@ -76,8 +76,14 @@ Similarly, there are clearer ways of expressing why you have chosen a particular
 For example:
 
 ```java
+attempts = insertionOrderedSet();
 guesses = insertionOrderedSetOf(9, 1, 3);
 ```
+
+Note the distinction between these two: `insertionOrderedSet` creates an
+empty set, whereas the `Of` version takes a list of members to initialize
+the set with. It can also take zero members, but the version without `Of` is
+considered clearer in that case.
 
 (See
 [`SetSupport.java`](src/main/java/org/ayeseeem/say/java/util/SetSupport.java)

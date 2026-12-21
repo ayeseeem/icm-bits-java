@@ -151,13 +151,38 @@ public class SetSupport {
      *            the members of the set, can be empty. These members are inserted
      *            in the order they are listed, and before any subsequent entries
      *            added using {@link Set#add(Object)}.
+     *            If no members are specified, {@link #insertionOrderedSet()} is
+     *            preferred for clarity.
      * @return a new, modifiable {@code Set}
+     *
+     * @see #insertionOrderedSet()
      */
     @SafeVarargs
     public static <T> Set<T> insertionOrderedSetOf(T... members) {
-        LinkedHashSet<T> set = new LinkedHashSet<>();
+        Set<T> set = insertionOrderedSet();
         set.addAll(Arrays.asList(members));
         return set;
+    }
+
+    /**
+     * Creates an empty modifiable {@code Set}, where iteration order is insertion
+     * order.
+     * <p>
+     * If you want to supply some initial members, use
+     * {@link #insertionOrderedSetOf(Object...)}.
+     * <p>
+     * This is a descriptive convenience method. It creates a {@link LinkedHashSet},
+     * but the method describes <em>why</em> this type of set is being chosen. The
+     * implementation is an irrelevant detail, it's the behaviour that is important.
+     *
+     * @param <T>
+     *            member type
+     * @return a new, modifiable {@code Set}
+     *
+     * @see #insertionOrderedSetOf(Object...)
+     */
+    public static <T> Set<T> insertionOrderedSet() {
+        return new LinkedHashSet<>();
     }
 
 }

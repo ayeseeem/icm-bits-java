@@ -5,6 +5,7 @@ import static org.ayeseeem.say.java.util.ListSupport.listOf;
 import static org.ayeseeem.say.java.util.SetSupport.alwaysEmptySet;
 import static org.ayeseeem.say.java.util.SetSupport.emptySet;
 import static org.ayeseeem.say.java.util.SetSupport.initiallyEmptySet;
+import static org.ayeseeem.say.java.util.SetSupport.insertionOrderedSet;
 import static org.ayeseeem.say.java.util.SetSupport.insertionOrderedSetOf;
 import static org.ayeseeem.say.java.util.SetSupport.modifiableSetOf;
 import static org.ayeseeem.say.java.util.SetSupport.setOf;
@@ -412,6 +413,22 @@ public class SetSupportTest {
 
         assertThat(result, is(instanceOf(HashSet.class)));
         assertThat(result, is(instanceOf(LinkedHashSet.class)));
+    }
+
+    @Test
+    public void testInsertionOrderedSet() {
+        Set<Integer> result = insertionOrderedSet();
+        result.add(8);
+        result.add(2);
+        result.add(8);
+        result.add(4);
+
+        assertThat(result, containsInAnyOrder(8, 2, 4));
+    }
+
+    @Test
+    public void testInsertionOrderedSet_StartsEmpty() {
+        assertThat(insertionOrderedSet(), is(empty()));
     }
 
 }
