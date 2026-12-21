@@ -31,12 +31,7 @@ These are like Java's `Collections.unmodifiableList()`, and
 `Collections.unmodifiableSet()`, but they take varargs, not a collection.
 There are modifiable equivalents: `modifiableListOf()` and `modifiableSetOf()`.
 
-If you want an empty list, use `emptyList()`, which is clearer than writing
-`listOf()` with no arguments.
-If modifiability is significant, use `initiallyEmptyList()` or
-`alwaysEmptyList()`.
-There are set equivalents: `emptySet()`, `initiallyEmptySet()`, and
-`alwaysEmptySet()`.
+There are also helpers to create empty collections - see below.
 
 Now with Java 9+ you can now use `List.of()` and `Set.of()`, so perhaps some of these
 are no longer needed. But note that the details of mutability and modifiability
@@ -67,12 +62,39 @@ supportedCodes = new TreeMap<>(); // key-sorted
 latestCodes = new LinkedHashMap<>(); // insertion-ordered
 ```
 
+There are also helpers to create empty maps - see below.
+
 (See
 [`MapSupport.java`](src/main/java/org/ayeseeem/say/java/util/MapSupport.java)
 and
 [`MapSupportExamplesTest.java`](src/test/java/org/ayeseeem/say/example/MapSupportExamplesTest.java)
 for more details.
 )
+
+
+### Empty Collections ###
+
+If you want an empty list, use `emptyList()`, which is clearer than writing
+`listOf()` with no arguments.
+If modifiability is significant, use `initiallyEmptyList()` or
+`alwaysEmptyList()`.
+
+There are set equivalents: `emptySet()`, `initiallyEmptySet()`, and
+`alwaysEmptySet()`.
+
+There are also map equivalents: `emptyMap()`, `initiallyEmptyMap()`, and
+`alwaysEmptyMap()`.
+
+Note that the simple `emptyX()` methods here currently produce modifiable
+collections. This is for historical reasons, and for consistency with the
+behaviour of the methods such as `listOf()`.
+
+This behaviour is in contrast to the Java 5+ `Collections` equivalents,
+which produce immutable collections.
+
+The fact that it is not immediately obvious whether `emptyList()` creates
+a mutable or immutable list is part of the justifications for the methods
+`initiallyEmptyList()` and `alwaysEmptyList()`.
 
 
 `Collection` Helpers
