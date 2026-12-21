@@ -10,7 +10,7 @@ For help with dates and times, see [`spectime`](https://github.com/ayeseeem/spec
 
 
 Expressive `Collection` factory methods
-------------------------------------------
+---------------------------------------
 
 ### Nicer ways to create simple `List`s and `Set`s ###
 
