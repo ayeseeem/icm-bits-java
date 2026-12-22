@@ -243,7 +243,7 @@ confusion with the terms "expected" and "actual" that are used in normal tests.
 See
 [`CharacterizationMatcher.java`](src/main/java/org/ayeseeem/test/CharacterizationMatcher.java)
 and
-[`CharacterizationMatcherExampleTest.java`](src/test/java/org/ayeseeem/test/example/CharacterizationMatcherExampleTest.java)
+[`CharacterizationMatcherExamplesTest.java`](src/test/java/org/ayeseeem/test/example/CharacterizationMatcherExamplesTest.java)
 for more details.
 
 
@@ -288,7 +288,7 @@ updated to cover the new case.
 
 Further updates will expand what's available.
 
-See [`ExhaustiveCaseCheckerExampleTest.java`](src/test/java/org/ayeseeem/test/example/ExhaustiveCaseCheckerExampleTest.java)
+See [`ExhaustiveCaseCheckerExamplesTest.java`](src/test/java/org/ayeseeem/test/example/ExhaustiveCaseCheckerExamplesTest.java)
 for more details.
 
 
