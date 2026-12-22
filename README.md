@@ -247,6 +247,51 @@ and
 for more details.
 
 
+### Exhaustive Test Cases ###
+
+Consider the scenario where you have some enums whose values are used externally.
+Perhaps they form part of an interface, or perhaps they are persisted to a
+database - either as integers, or as strings.
+
+In such cases, it is useful to have a set of unit tests that will capture
+and characterize the names, values, or representation, and flag up when
+these change. If you write such tests, they won't necessarily complain if you add
+extra enum values.
+
+So we provide
+[`ExhaustiveCaseChecker.java`](src/main/java/org/ayeseeem/test/ExhaustiveCaseChecker.java)
+to help.
+
+This allows you to write a test like this:
+
+```java
+ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+        setOf(Case.values()));
+
+subject.checkAll(
+        () -> assertThat(ONE.name(), is("ONE")),
+        () -> assertThat(TWO.name(), is("TWO")),
+        () -> assertThat(THREE.name(), is("THREE")));
+```
+
+This replaces a more manual test such as this:
+
+```java
+assertThat(ONE.name(), is("ONE"));
+assertThat(TWO.name(), is("TWO"));
+assertThat(THREE.name(), is("THREE"));
+```
+
+The main advantage in this example is that `ExhaustiveCaseChecker` will
+automatically flag if extra enum cases are added without the tests being
+updated to cover the new case.
+
+Further updates will expand what's available.
+
+See [`ExhaustiveCaseCheckerExampleTest.java`](src/test/java/org/ayeseeem/test/example/ExhaustiveCaseCheckerExampleTest.java)
+for more details.
+
+
 TODOs
 -----
 
