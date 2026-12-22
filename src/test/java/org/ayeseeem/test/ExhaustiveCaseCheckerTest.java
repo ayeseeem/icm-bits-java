@@ -148,6 +148,34 @@ public class ExhaustiveCaseCheckerTest {
                 () -> assertThat("arbitrary unrelated passing case", is("arbitrary unrelated passing case")));
     }
 
+    @Test
+    public void testCheckInvariantTest_SimpleExamples_Working() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
+
+        subject.checkInvariantTest(c -> c.name().equals(c.toString()));
+        subject.checkInvariantTest(c -> c.equals(Case.valueOf(c.toString())));
+        subject.checkInvariantTest(c -> c.equals(Case.values()[c.ordinal()]));
+    }
+
+    @Test
+    public void testCheckInvariantTest_SimpleExample_Failing() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
+
+        try {
+            // TODO: ICM 2026-12-22: It's set-based, so cannot currently rely on test order. Probably better to be repeatable ("natural" order, whatever that means for an enum)?
+            subject.checkInvariantTest(c -> c.name().equals(c.toString() + (c == TWO ? "WRONG" : "")));
+        } catch (AssertionError e) {
+            assertThat(e.getMessage(), containsString("Checking TWO"));
+            assertThat(e.getMessage(), containsString("Expected: is <true>"));
+            assertThat(e.getMessage(), containsString("but: was <false>"));
+            return;
+        }
+
+        fail(ASSERTION_ERROR_EXPECTED);
+    }
+
     private static final String ASSERTION_ERROR_EXPECTED = "AssertionError expected";
 
     private static final ExhaustiveCaseCheck NO_OP = () -> {

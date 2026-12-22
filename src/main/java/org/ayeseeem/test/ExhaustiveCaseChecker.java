@@ -6,6 +6,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 import java.util.EnumSet;
 import java.util.Set;
+import java.util.function.Function;
 
 import org.hamcrest.Matcher;
 
@@ -63,6 +64,19 @@ public class ExhaustiveCaseChecker<CaseT> {
         assertThat("Unexpected number of checks", checks.length, is(cases.size()));
 
         listOf(checks).forEach(ExhaustiveCaseCheck::test);
+    }
+
+    /**
+     * Check all cases by applying the invariant test to all of them. The test is
+     * expected to return true. It does not give a particularly good diagnostic, but
+     * it should explain which case fails - it will fail on the first test that does
+     * not return true.
+     *
+     * @param invariantTest
+     *            a test that should return true for every case
+     */
+    public void checkInvariantTest(Function<CaseT, Boolean> invariantTest) {
+        cases.forEach(c -> assertThat("Checking " + c, invariantTest.apply(c), is(true)));
     }
 
 }
