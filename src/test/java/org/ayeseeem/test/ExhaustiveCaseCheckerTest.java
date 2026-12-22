@@ -1,9 +1,9 @@
 package org.ayeseeem.test;
 
 import static org.ayeseeem.say.java.util.SetSupport.setOf;
-import static org.ayeseeem.test.ExhaustiveCaseCheckerTest.Cases.ONE;
-import static org.ayeseeem.test.ExhaustiveCaseCheckerTest.Cases.THREE;
-import static org.ayeseeem.test.ExhaustiveCaseCheckerTest.Cases.TWO;
+import static org.ayeseeem.test.ExhaustiveCaseCheckerTest.Case.ONE;
+import static org.ayeseeem.test.ExhaustiveCaseCheckerTest.Case.THREE;
+import static org.ayeseeem.test.ExhaustiveCaseCheckerTest.Case.TWO;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -15,14 +15,14 @@ import org.junit.Test;
 
 public class ExhaustiveCaseCheckerTest {
 
-    enum Cases {
+    enum Case {
         ONE, TWO, THREE
     }
 
     @Test
     public void testCheckAll_SimpleExample_Failing() {
-        ExhaustiveCaseChecker<Cases> subject = new ExhaustiveCaseChecker<>(
-                setOf(Cases.values()));
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
 
         try {
             subject.checkAll(
@@ -41,29 +41,29 @@ public class ExhaustiveCaseCheckerTest {
 
     @Test
     public void testCheckAll_CapturesTheCases() {
-        ExhaustiveCaseChecker<Cases> subject = new ExhaustiveCaseChecker<>(setOf(Cases.values()));
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
 
         assertThat(subject.getCases(), containsInAnyOrder(ONE, TWO, THREE));
     }
 
     @Test
     public void testCheckAll_UsingAlternativeEnumConstructor_CapturesTheCases() {
-        ExhaustiveCaseChecker<Cases> subject = new ExhaustiveCaseChecker<>(Cases.class);
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(Case.class);
 
         assertThat(subject.getCases(), containsInAnyOrder(ONE, TWO, THREE));
     }
 
     @Test
     public void testCheckAll_UsingStaticFactoryMethodForEnum_CapturesTheCases() {
-        ExhaustiveCaseChecker<Cases> subject = ExhaustiveCaseChecker.forEnum(Cases.class);
+        ExhaustiveCaseChecker<Case> subject = ExhaustiveCaseChecker.forEnum(Case.class);
 
         assertThat(subject.getCases(), containsInAnyOrder(ONE, TWO, THREE));
     }
 
     @Test
     public void testCheckAll_FailsIfTooFewCases() {
-        ExhaustiveCaseChecker<Cases> subject = new ExhaustiveCaseChecker<>(
-                setOf(Cases.values()));
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
 
         try {
             subject.checkAll(NO_OP, NO_OP);
@@ -77,8 +77,8 @@ public class ExhaustiveCaseCheckerTest {
 
     @Test
     public void testCheckAll_FailsIfTooManyCases() {
-        ExhaustiveCaseChecker<Cases> subject = new ExhaustiveCaseChecker<>(
-                setOf(Cases.values()));
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
 
         try {
             subject.checkAll(NO_OP, NO_OP, NO_OP, NO_OP);
@@ -92,8 +92,8 @@ public class ExhaustiveCaseCheckerTest {
 
     @Test
     public void testCheckAll_FailsIfTooFewCases_MessageDetails() {
-        ExhaustiveCaseChecker<Cases> subject = new ExhaustiveCaseChecker<>(
-                setOf(Cases.values()));
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
 
         try {
             subject.checkAll(NO_OP);
@@ -109,8 +109,8 @@ public class ExhaustiveCaseCheckerTest {
 
     @Test
     public void testCheckAll_FailsIfTooManyCases_MessageDetails() {
-        ExhaustiveCaseChecker<Cases> subject = new ExhaustiveCaseChecker<>(
-                setOf(Cases.values()));
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
 
         try {
             subject.checkAll(NO_OP, NO_OP, NO_OP, NO_OP);
@@ -127,8 +127,8 @@ public class ExhaustiveCaseCheckerTest {
     @Characterization
     @Test
     public void testCheckAll_DoesNotDetectIfNotAllCasesAreCovered() {
-        ExhaustiveCaseChecker<Cases> subject = new ExhaustiveCaseChecker<>(
-                setOf(Cases.values()));
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
 
         subject.checkAll(
                 () -> assertThat(ONE.name(), is("ONE")),
@@ -139,8 +139,8 @@ public class ExhaustiveCaseCheckerTest {
     @Characterization
     @Test
     public void testCheckAll_DoesNotDetectTestCasesAreInvokedAtAll() {
-        ExhaustiveCaseChecker<Cases> subject = new ExhaustiveCaseChecker<>(
-                setOf(Cases.values()));
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
 
         subject.checkAll(
                 () -> assertThat(ONE.name(), is("ONE")),
