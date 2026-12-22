@@ -19,6 +19,13 @@ public class ExhaustiveCaseCheckerExampleTest {
     }
 
     @Test
+    public void testExample_Without() {
+        assertThat(ONE.name(), is("ONE"));
+        assertThat(TWO.name(), is("TWO"));
+        assertThat(THREE.name(), is("THREE"));
+    }
+
+    @Test
     public void testCheckAll_SimpleExample() {
         ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
                 setOf(Case.values()));
