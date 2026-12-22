@@ -1,9 +1,9 @@
 package org.ayeseeem.test.example;
 
 import static org.ayeseeem.say.java.util.SetSupport.setOf;
-import static org.ayeseeem.test.example.ExhaustiveCaseCheckerExampleTest.Case.ONE;
-import static org.ayeseeem.test.example.ExhaustiveCaseCheckerExampleTest.Case.THREE;
-import static org.ayeseeem.test.example.ExhaustiveCaseCheckerExampleTest.Case.TWO;
+import static org.ayeseeem.test.example.ExhaustiveCaseCheckerExamplesTest.Case.ONE;
+import static org.ayeseeem.test.example.ExhaustiveCaseCheckerExamplesTest.Case.THREE;
+import static org.ayeseeem.test.example.ExhaustiveCaseCheckerExamplesTest.Case.TWO;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
@@ -13,7 +13,7 @@ import java.util.function.Function;
 import org.ayeseeem.test.ExhaustiveCaseChecker;
 import org.junit.Test;
 
-public class ExhaustiveCaseCheckerExampleTest {
+public class ExhaustiveCaseCheckerExamplesTest {
 
     enum Case {
         ONE, TWO, THREE

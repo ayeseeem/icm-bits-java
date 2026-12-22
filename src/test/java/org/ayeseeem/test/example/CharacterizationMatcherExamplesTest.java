@@ -13,7 +13,7 @@ import java.util.List;
 
 import org.junit.Test;
 
-public class CharacterizationMatcherExampleTest {
+public class CharacterizationMatcherExamplesTest {
 
     @Test
     public void testIdeally_ExampleUsage() {
