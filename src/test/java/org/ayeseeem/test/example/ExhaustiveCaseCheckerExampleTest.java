@@ -8,6 +8,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 import java.util.EnumSet;
+import java.util.function.Function;
 
 import org.ayeseeem.test.ExhaustiveCaseChecker;
 import org.junit.Test;
@@ -65,6 +66,21 @@ public class ExhaustiveCaseCheckerExampleTest {
                 () -> assertThat(ONE.name(), is("ONE")),
                 () -> assertThat(TWO.name(), is("TWO")),
                 () -> assertThat(THREE.name(), is("THREE")));
+    }
+
+    @Test
+    public void testCheckInvariantTest_SimpleExample() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
+
+        Function<Case, Boolean> invariantTest = c -> c.name().equals(c.toString());
+        subject.checkInvariantTest(invariantTest);
+    }
+
+    @Test
+    public void testCheckInvariantTest_SimpleExample_InlineNotation() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
+
+        subject.checkInvariantTest(c -> c.name().equals(c.toString()));
     }
 
 }
