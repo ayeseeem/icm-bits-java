@@ -8,7 +8,6 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 import java.util.EnumSet;
-import java.util.function.Function;
 
 import org.ayeseeem.test.ExhaustiveCaseChecker;
 import org.junit.Test;
@@ -69,18 +68,27 @@ public class ExhaustiveCaseCheckerExamplesTest {
     }
 
     @Test
-    public void testCheckInvariantTest_SimpleExample() {
-        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
-
-        Function<Case, Boolean> invariantTest = c -> c.name().equals(c.toString());
-        subject.checkInvariantTest(invariantTest);
-    }
-
-    @Test
     public void testCheckInvariantTest_SimpleExample_InlineNotation() {
         ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
 
+        // Ensure names match the toString() version
         subject.checkInvariantTest(c -> c.name().equals(c.toString()));
+    }
+
+    @Test
+    public void testCheckInvariant_SimpleExamples_EnsureNamesAreUpperCase() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
+
+        // Ensure cases can be obtained from upper case strings
+        subject.checkInvariant(c -> Case.valueOf(c.name().toUpperCase()));
+    }
+
+    @Test
+    public void testCheckInvariant_DoubleTransform_SimpleExample_InlineNotation() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
+
+        subject.checkInvariant(Case::name, Case::toString);
     }
 
 }

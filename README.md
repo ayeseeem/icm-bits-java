@@ -286,6 +286,33 @@ The main advantage in this example is that `ExhaustiveCaseChecker` will
 automatically flag if extra enum cases are added without the tests being
 updated to cover the new case.
 
+If you have some tests that need to apply to every case, there are the helper
+methods `checkInvariantTest` and `checkInvariant`.
+`checkInvariantTest` applies a test to every case, expecting a result of true
+if the test passes.
+`checkInvariant` comes in two versions.
+The one that takes two functions applies a converter to every case, and compares the
+result to the output of a separate generator function, which can make it easier
+to compare the results and see what is going on.
+The simpler version takes one function and generates the expected case from it.
+For example:
+
+```java
+ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
+
+subject.checkInvariantTest(c -> c.name().equals(c.toString()));
+```
+
+```java
+ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
+
+// Ensure names match the toString() version
+subject.checkInvariant(Case::name, Case::toString);
+
+// Ensure cases can be obtained from upper case strings
+subject.checkInvariant(c -> Case.valueOf(c.name().toUpperCase()));
+```
+
 Further updates will expand what's available.
 
 See [`ExhaustiveCaseCheckerExamplesTest.java`](src/test/java/org/ayeseeem/test/example/ExhaustiveCaseCheckerExamplesTest.java)
@@ -305,6 +332,8 @@ TODOs
 - [ ] "Test Invariant": repeat an action until some invariant is true - for
   example, year is the same before and after - and then use the result in
   a test?
+  - Needs renaming? This is not related to the "invariant" checks provided by
+    `ExhaustiveCaseChecker`.
   - Something like `do(...).until(...).isConstant().then(...)` or
     `do(...).until(...).then(...)`. Something like this:
 

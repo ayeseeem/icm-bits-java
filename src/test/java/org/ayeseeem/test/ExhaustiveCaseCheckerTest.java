@@ -176,6 +176,64 @@ public class ExhaustiveCaseCheckerTest {
         fail(ASSERTION_ERROR_EXPECTED);
     }
 
+    @Test
+    public void testCheckInvariant_SingleTransform_SimpleExamples_Working() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
+
+        subject.checkInvariant(c -> Case.valueOf(c.toString()));
+        subject.checkInvariant(c -> Case.values()[c.ordinal()]);
+    }
+
+    @Test
+    public void testCheckInvariant_SingleTransform_SimpleExample_Failing() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
+
+        try {
+            // TODO: ICM 2026-12-22: It's set-based, so cannot currently rely on test order. Probably better to be repeatable ("natural" order, whatever that means for an enum)?
+            subject.checkInvariant(c -> Case.values()[c.ordinal() + (c == TWO ? 1 : 0)]);
+        } catch (AssertionError e) {
+            assertThat(e.getMessage(), containsString("Expected: is <THREE>"));
+            assertThat(e.getMessage(), containsString("but: was <TWO>"));
+            return;
+        }
+
+        fail(ASSERTION_ERROR_EXPECTED);
+    }
+
+    @Test
+    public void testCheckInvariant_DoubleTransform_SimpleExamples_Working() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
+
+        subject.checkInvariant(Case::name, Case::toString);
+
+        subject.checkInvariant(c -> c, c -> Case.valueOf(c.toString()));
+        subject.checkInvariant(c -> Case.valueOf(c.toString()), c -> c);
+
+        subject.checkInvariant(c -> c, c -> Case.values()[c.ordinal()]);
+        subject.checkInvariant(c -> Case.values()[c.ordinal()], c -> c);
+    }
+
+    @Test
+    public void testCheckInvariant_DoubleTransform_SimpleExample_Failing() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                setOf(Case.values()));
+
+        try {
+            // TODO: ICM 2026-12-22: It's set-based, so cannot currently rely on test order. Probably better to be repeatable ("natural" order, whatever that means for an enum)?
+            subject.checkInvariant(Case::name, c -> c.toString() + (c == TWO ? "WRONG" : ""));
+        } catch (AssertionError e) {
+            assertThat(e.getMessage(), containsString("Checking TWO"));
+            assertThat(e.getMessage(), containsString("Expected: is \"TWOWRONG\""));
+            assertThat(e.getMessage(), containsString("but: was \"TWO\""));
+            return;
+        }
+
+        fail(ASSERTION_ERROR_EXPECTED);
+    }
+
     private static final String ASSERTION_ERROR_EXPECTED = "AssertionError expected";
 
     private static final ExhaustiveCaseCheck NO_OP = () -> {
