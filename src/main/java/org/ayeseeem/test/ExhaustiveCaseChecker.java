@@ -22,7 +22,8 @@ import org.hamcrest.Matcher;
  * to verify that it hadn't changed. But if another enum value was added,
  * there was nothing to ensure that an extra test case would be added.
  *
- * @param <CaseT> the type of item to be tested
+ * @param <CaseT>
+ *            the type of item to be tested
  */
 public class ExhaustiveCaseChecker<CaseT> {
 
@@ -40,6 +41,7 @@ public class ExhaustiveCaseChecker<CaseT> {
 
     /**
      * Gets the cases, for checking in tests.
+     *
      * @return the cases
      */
     Set<CaseT> getCases() {
