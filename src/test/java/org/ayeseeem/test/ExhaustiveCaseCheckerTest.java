@@ -10,7 +10,6 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.fail;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -181,17 +180,13 @@ public class ExhaustiveCaseCheckerTest {
         ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
                 setOf(Case.values()));
 
-        try {
+        Error e = assertThrows(AssertionError.class, () -> {
             // TODO: ICM 2026-12-22: It's set-based, so cannot currently rely on test order. Probably better to be repeatable ("natural" order, whatever that means for an enum)?
             subject.checkInvariantTest(c -> c.name().equals(c.toString() + (c == TWO ? "WRONG" : "")));
-        } catch (AssertionError e) {
-            assertThat(e.getMessage(), containsString("Checking TWO"));
-            assertThat(e.getMessage(), containsString("Expected: is <true>"));
-            assertThat(e.getMessage(), containsString("but: was <false>"));
-            return;
-        }
-
-        fail(ASSERTION_ERROR_EXPECTED);
+        });
+        assertThat(e.getMessage(), containsString("Checking TWO"));
+        assertThat(e.getMessage(), containsString("Expected: is <true>"));
+        assertThat(e.getMessage(), containsString("but: was <false>"));
     }
 
     @Test
@@ -208,16 +203,12 @@ public class ExhaustiveCaseCheckerTest {
         ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
                 setOf(Case.values()));
 
-        try {
+        Error e = assertThrows(AssertionError.class, () -> {
             // TODO: ICM 2026-12-22: It's set-based, so cannot currently rely on test order. Probably better to be repeatable ("natural" order, whatever that means for an enum)?
             subject.checkInvariant(c -> Case.values()[c.ordinal() + (c == TWO ? 1 : 0)]);
-        } catch (AssertionError e) {
-            assertThat(e.getMessage(), containsString("Expected: is <THREE>"));
-            assertThat(e.getMessage(), containsString("but: was <TWO>"));
-            return;
-        }
-
-        fail(ASSERTION_ERROR_EXPECTED);
+        });
+        assertThat(e.getMessage(), containsString("Expected: is <THREE>"));
+        assertThat(e.getMessage(), containsString("but: was <TWO>"));
     }
 
     @Test
@@ -239,19 +230,13 @@ public class ExhaustiveCaseCheckerTest {
         ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
                 setOf(Case.values()));
 
-        try {
+        Error e = assertThrows(AssertionError.class, () -> {
             // TODO: ICM 2026-12-22: It's set-based, so cannot currently rely on test order. Probably better to be repeatable ("natural" order, whatever that means for an enum)?
             subject.checkInvariant(Case::name, c -> c.toString() + (c == TWO ? "WRONG" : ""));
-        } catch (AssertionError e) {
-            assertThat(e.getMessage(), containsString("Checking TWO"));
-            assertThat(e.getMessage(), containsString("Expected: is \"TWOWRONG\""));
-            assertThat(e.getMessage(), containsString("but: was \"TWO\""));
-            return;
-        }
-
-        fail(ASSERTION_ERROR_EXPECTED);
+        });
+        assertThat(e.getMessage(), containsString("Checking TWO"));
+        assertThat(e.getMessage(), containsString("Expected: is \"TWOWRONG\""));
+        assertThat(e.getMessage(), containsString("but: was \"TWO\""));
     }
-
-    private static final String ASSERTION_ERROR_EXPECTED = "AssertionError expected";
 
 }
