@@ -286,7 +286,7 @@ assertThat(THREE.name(), is("THREE"));
 
 The main advantage in this example is that `ExhaustiveCaseChecker` will
 automatically flag if extra enum cases are added without the tests being
-updated to cover the new case.
+updated to cover the new case, or if you have missing test cases.
 
 If you have some tests that need to apply to every case, there are the helper
 methods `checkInvariantTest` and `checkInvariant`.
