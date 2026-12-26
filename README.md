@@ -315,11 +315,10 @@ subject.checkInvariant(Case::name, Case::toString);
 subject.checkInvariant(c -> Case.valueOf(c.name().toUpperCase()));
 ```
 
-There is also a legacy version that allows more individual tests/assertions
+There is also a legacy, deprecated version that allows more individual tests/assertions
 for each test case, but this is not recommended.
 It was created as an intermediate step in the development of the preferred
 `checkAllFor()`.
-Expect this method to be deprecated soon.
 
 ```java
 ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(

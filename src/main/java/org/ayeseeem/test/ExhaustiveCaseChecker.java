@@ -68,6 +68,7 @@ public class ExhaustiveCaseChecker<CaseT> {
         this.cases = (Set<CaseT>) s;
     }
 
+    @Deprecated // Use checkAllFor instead
     public void checkAll(ExhaustiveCaseCheck... checks) {
         assertThat("Unexpected number of checks", checks.length, is(cases.size()));
 
