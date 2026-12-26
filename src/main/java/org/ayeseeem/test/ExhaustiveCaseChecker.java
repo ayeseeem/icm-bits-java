@@ -4,12 +4,17 @@ import static org.ayeseeem.say.java.util.ListSupport.listOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
+import java.util.Arrays;
 import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import org.hamcrest.Matcher;
+import org.hamcrest.MatcherAssert;
 
 /**
  * Executes a set of tests to exhaustively test a set of items.
@@ -112,6 +117,78 @@ public class ExhaustiveCaseChecker<CaseT> {
      */
     public <T> void checkInvariant(Function<CaseT, T> actualTransformer, Function<CaseT, T> expectedGenerator) {
         cases.forEach(c -> assertThat("Checking " + c, actualTransformer.apply(c), is(expectedGenerator.apply(c))));
+    }
+
+    /**
+     * Describes a check for a specific test case in a similar style to a Hamcrest
+     * {@link MatcherAssert#assertThat(Object, Matcher)} function - that is, takes
+     * the actual case and a matcher for the expected result. However, there is a
+     * slight difference: it does not capture the expected result, it captures the
+     * expected test case, which will be transformed by the application of an
+     * appropriate transform function to create the "actual" result.
+     * <p>
+     * For example, instead of writing
+     * {@code assertThat(case.toString(), is("something"))}, we would write
+     * {@code check(case, is("something"))}, with the expectation that
+     * {@code Case::toString} has been supplied as the transformer function.
+     * <p>
+     * This simplifies the code, so that we don't have to write the same
+     * transformation each time. More importantly, this prevents us accidentally
+     * applying a different function in some cases. The whole concept is that we are
+     * testing all cases exhaustively, in the same way for each.
+     * <p>
+     * To do this, this function creates a checking function that captures the test
+     * case and a matcher for the expected result. This function only needs to be
+     * supplied with the transformer function that converts the case to the (actual)
+     * result, so the check can be verified later. The function also returns a
+     * value, which is intended to be the original test case, to allow for more
+     * flexible behaviour, such as capturing
+     *
+     * @param <CaseT>
+     *            the type of item to be tested
+     * @param <R>
+     *            the type of the result to be checked
+     * @param testCase
+     *            the particular value/case to be tested
+     * @param matcher
+     *            a (Hamcrest) matcher to check the actual result against the
+     *            expected result, for example, something like {@code is("111")}
+     * @return a function that can be used to check the expected result for the
+     *         particular case, when supplied with a transform function that
+     *         converts the test case to the actual result.
+     */
+    public static <CaseT, R> Function<BiFunction<CaseT, Matcher<? super R>, CaseT>, CaseT> checkResultFor(
+            CaseT testCase, Matcher<? super R> matcher) {
+
+        return f -> {
+            f.apply(testCase, matcher);
+            return testCase;
+        };
+    }
+
+    @SafeVarargs
+    public final <R> void checkAllFor(Function<CaseT, R> actualTransformer,
+            Function<BiFunction<CaseT, Matcher<? super R>, CaseT>, CaseT>... checkers) {
+
+        List<Function<BiFunction<CaseT, Matcher<? super R>, CaseT>, CaseT>> checkersList = Arrays.asList(checkers);
+
+        // TODO: ICM 2026-12-25: Capture as list, and use it to test in the right order (before/after checking set equivalence
+        Set<CaseT> caught = new HashSet<>();
+        BiFunction<CaseT, Matcher<? super R>, CaseT> capture = (c, m) -> {
+            caught.add(c);
+            return c;
+        };
+        checkersList.forEach(chk -> chk.apply(capture));
+
+        assertThat("All cases are supplied for test", caught.size(), is(this.cases.size()));
+        assertThat("All cases supplied for test match", caught, is(this.cases));
+
+        BiFunction<CaseT, Matcher<? super R>, CaseT> dotest = (c, m) -> {
+            R actualResult = actualTransformer.apply(c);
+            assertThat("Checking " + c, actualResult, m);
+            return c;
+        };
+        checkersList.forEach(chk -> chk.apply(dotest));
     }
 
 }

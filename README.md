@@ -266,12 +266,14 @@ This allows you to write a test like this:
 
 ```java
 ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
-        setOf(Case.values()));
+    setOf(Case.values()));
 
-subject.checkAll(
-        () -> assertThat(ONE.name(), is("ONE")),
-        () -> assertThat(TWO.name(), is("TWO")),
-        () -> assertThat(THREE.name(), is("THREE")));
+subject.checkAllFor(Case::name,
+        checkResultFor(ONE, is("ONE")),
+        checkResultFor(TWO, is("TWO")),
+        checkResultFor(THREE, is("THREE")),
+        checkResultFor(THREE, is("THREE"))
+        );
 ```
 
 This replaces a more manual test such as this:
@@ -313,7 +315,21 @@ subject.checkInvariant(Case::name, Case::toString);
 subject.checkInvariant(c -> Case.valueOf(c.name().toUpperCase()));
 ```
 
-Further updates will expand what's available.
+There is also a legacy version that allows more individual tests/assertions
+for each test case, but this is not recommended.
+It was created as an intermediate step in the development of the preferred
+`checkAllFor()`.
+Expect this method to be deprecated soon.
+
+```java
+ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+        setOf(Case.values()));
+
+subject.checkAll(
+        () -> assertThat(ONE.name(), is("ONE")),
+        () -> assertThat(TWO.name(), is("TWO")),
+        () -> assertThat(THREE.name(), is("THREE")));
+```
 
 See [`ExhaustiveCaseCheckerExamplesTest.java`](src/test/java/org/ayeseeem/test/example/ExhaustiveCaseCheckerExamplesTest.java)
 for more details.
