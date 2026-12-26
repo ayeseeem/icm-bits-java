@@ -271,7 +271,6 @@ ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
 subject.checkAllFor(Case::name,
         checkResultFor(ONE, is("ONE")),
         checkResultFor(TWO, is("TWO")),
-        checkResultFor(THREE, is("THREE")),
         checkResultFor(THREE, is("THREE"))
         );
 ```
@@ -313,21 +312,6 @@ subject.checkInvariant(Case::name, Case::toString);
 
 // Ensure cases can be obtained from upper case strings
 subject.checkInvariant(c -> Case.valueOf(c.name().toUpperCase()));
-```
-
-There is also a legacy, deprecated version that allows more individual tests/assertions
-for each test case, but this is not recommended.
-It was created as an intermediate step in the development of the preferred
-`checkAllFor()`.
-
-```java
-ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
-        setOf(Case.values()));
-
-subject.checkAll(
-        () -> assertThat(ONE.name(), is("ONE")),
-        () -> assertThat(TWO.name(), is("TWO")),
-        () -> assertThat(THREE.name(), is("THREE")));
 ```
 
 See [`ExhaustiveCaseCheckerExamplesTest.java`](src/test/java/org/ayeseeem/test/example/ExhaustiveCaseCheckerExamplesTest.java)

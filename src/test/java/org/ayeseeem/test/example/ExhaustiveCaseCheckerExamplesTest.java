@@ -27,48 +27,6 @@ public class ExhaustiveCaseCheckerExamplesTest {
     }
 
     @Test
-    public void testCheckAll_SimpleExample() {
-        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
-                setOf(Case.values()));
-
-        subject.checkAll(
-                () -> assertThat(ONE.name(), is("ONE")),
-                () -> assertThat(TWO.name(), is("TWO")),
-                () -> assertThat(THREE.name(), is("THREE")));
-    }
-
-    @Test
-    public void testCheckAll_SimpleExample_UsingAlternativeEnumSyntax() {
-        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
-                EnumSet.allOf(Case.class));
-
-        subject.checkAll(
-                () -> assertThat(ONE.name(), is("ONE")),
-                () -> assertThat(TWO.name(), is("TWO")),
-                () -> assertThat(THREE.name(), is("THREE")));
-    }
-
-    @Test
-    public void testCheckAll_SimpleExample_UsingAlternativeEnumConstructor() {
-        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(Case.class);
-
-        subject.checkAll(
-                () -> assertThat(ONE.name(), is("ONE")),
-                () -> assertThat(TWO.name(), is("TWO")),
-                () -> assertThat(THREE.name(), is("THREE")));
-    }
-
-    @Test
-    public void testCheckAll_SimpleExample_UsingStaticFactoryMethodForEnum() {
-        ExhaustiveCaseChecker<Case> subject = ExhaustiveCaseChecker.forEnum(Case.class);
-
-        subject.checkAll(
-                () -> assertThat(ONE.name(), is("ONE")),
-                () -> assertThat(TWO.name(), is("TWO")),
-                () -> assertThat(THREE.name(), is("THREE")));
-    }
-
-    @Test
     public void testCheckAllFor_SimpleExample() {
         ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
                 setOf(Case.values()));
@@ -76,22 +34,53 @@ public class ExhaustiveCaseCheckerExamplesTest {
         subject.checkAllFor(Case::name,
                 checkResultFor(ONE, is("ONE")),
                 checkResultFor(TWO, is("TWO")),
-                checkResultFor(THREE, is("THREE")),
                 checkResultFor(THREE, is("THREE"))
                 );
 
         subject.checkAllFor(Case::ordinal,
                 checkResultFor(ONE, is(0)),
                 checkResultFor(TWO, is(1)),
-                checkResultFor(THREE, is(2)),
                 checkResultFor(THREE, is(2))
                 );
 
         subject.checkAllFor(o -> o.ordinal() + 1,
                 checkResultFor(ONE, is(1)),
                 checkResultFor(TWO, is(2)),
-                checkResultFor(THREE, is(3)),
                 checkResultFor(THREE, is(3))
+                );
+    }
+
+    @Test
+    public void testCheckForAll_SimpleExample_UsingAlternativeEnumSyntax() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+                EnumSet.allOf(Case.class));
+
+        subject.checkAllFor(Case::name,
+                checkResultFor(ONE, is("ONE")),
+                checkResultFor(TWO, is("TWO")),
+                checkResultFor(THREE, is("THREE"))
+                );
+    }
+
+    @Test
+    public void testCheckAll_SimpleExample_UsingAlternativeEnumConstructor() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(Case.class);
+
+        subject.checkAllFor(Case::name,
+                checkResultFor(ONE, is("ONE")),
+                checkResultFor(TWO, is("TWO")),
+                checkResultFor(THREE, is("THREE"))
+                );
+    }
+
+    @Test
+    public void testCheckAll_SimpleExample_UsingStaticFactoryMethodForEnum() {
+        ExhaustiveCaseChecker<Case> subject = ExhaustiveCaseChecker.forEnum(Case.class);
+
+        subject.checkAllFor(Case::name,
+                checkResultFor(ONE, is("ONE")),
+                checkResultFor(TWO, is("TWO")),
+                checkResultFor(THREE, is("THREE"))
                 );
     }
 

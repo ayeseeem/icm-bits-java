@@ -1,6 +1,5 @@
 package org.ayeseeem.test;
 
-import static org.ayeseeem.say.java.util.ListSupport.listOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
@@ -66,13 +65,6 @@ public class ExhaustiveCaseChecker<CaseT> {
     public <E extends Enum<E>> ExhaustiveCaseChecker(Class<E> enumType) {
         EnumSet<E> s = EnumSet.allOf(enumType);
         this.cases = (Set<CaseT>) s;
-    }
-
-    @Deprecated // Use checkAllFor instead
-    public void checkAll(ExhaustiveCaseCheck... checks) {
-        assertThat("Unexpected number of checks", checks.length, is(cases.size()));
-
-        listOf(checks).forEach(ExhaustiveCaseCheck::test);
     }
 
     /**
