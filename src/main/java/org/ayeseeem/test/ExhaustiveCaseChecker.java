@@ -45,15 +45,6 @@ public class ExhaustiveCaseChecker<CaseT> {
 
     private final Set<CaseT> cases;
 
-    /**
-     * Gets the cases, for checking in tests.
-     *
-     * @return the cases
-     */
-    Set<CaseT> getCases() {
-        return cases;
-    }
-
     public ExhaustiveCaseChecker(Set<CaseT> cases) {
         this.cases = cases;
     }
