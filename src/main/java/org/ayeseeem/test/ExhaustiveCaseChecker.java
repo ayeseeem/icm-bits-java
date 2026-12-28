@@ -183,13 +183,10 @@ public class ExhaustiveCaseChecker<CaseT> {
         // Capture as list, and use it to test in the right order (before checking set
         // equivalence
         List<CaseT> caught = new ArrayList<>();
-        BiFunction<CaseT, Matcher<? super R>, CaseT> capture = (c, m) -> {
-            caught.add(c);
-            return c;
-        };
-        checkersList.forEach(chk -> chk.apply(capture));
 
         BiFunction<CaseT, Matcher<? super R>, CaseT> dotest = (c, m) -> {
+            caught.add(c);
+
             R actualResult = actualTransformer.apply(c);
             assertThat("Checking " + c, actualResult, m);
             return c;
