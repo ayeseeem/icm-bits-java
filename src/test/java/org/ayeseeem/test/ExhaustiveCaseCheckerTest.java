@@ -50,16 +50,15 @@ public class ExhaustiveCaseCheckerTest {
         ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
 
         Error e = assertThrows(AssertionError.class, () -> {
-            // TODO: ICM 2026-12-22: It's set-based, so cannot currently rely on test order. Probably better to be repeatable ("natural" order, whatever that means for an enum)?
-            subject.checkAllFor(c -> c.name() + (c == TWO ? "WRONG" : ""),
+            subject.checkAllFor(Case::name,
                     checkResultFor(ONE, is("ONE")),
-                    checkResultFor(TWO, is("TWO")),
+                    checkResultFor(TWO, is("FAILHERE")),
                     checkResultFor(THREE, is("THREE"))
                     );
         });
         assertThat(e.getMessage(), containsString("Checking TWO"));
-        assertThat(e.getMessage(), containsString("Expected: is \"TWO\""));
-        assertThat(e.getMessage(), containsString("but: was \"TWOWRONG\""));
+        assertThat(e.getMessage(), containsString("Expected: is \"FAILHERE\""));
+        assertThat(e.getMessage(), containsString("but: was \"TWO\""));
     }
 
     @Test
@@ -91,22 +90,61 @@ public class ExhaustiveCaseCheckerTest {
                     checkResultFor(THREE, is("THREE"))
                     );
         });
-        assertThat(e.getMessage(), containsString("All cases are supplied"));
-        assertThat(e.getMessage(), containsString("Expected: is <3>"));
-        assertThat(e.getMessage(), containsString("but: was <2>"));
+        assertThat(e.getMessage(), containsString("No cases missing"));
+        assertThat(e.getMessage(), containsString("Expected: is an empty collection"));
+        assertThat(e.getMessage(), containsString("TWO"));
     }
 
-    @Characterization
     @Test
-    public void testCheckAllFor_ExtraCases_AreNotFlagged() {
+    public void testCheckAllFor_MissingCase_SuppliedCases_AreActuallyTested() {
         ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
 
-        subject.checkAllFor(Case::name,
-                checkResultFor(ONE, is("ONE")),
-                checkResultFor(TWO, is("TWO")),
-                checkResultFor(THREE, is("THREE")),
-                checkResultFor(THREE, is("THREE"))
+        List<Case> tested = new ArrayList<>();
+
+        assertThrows(AssertionError.class, () -> {
+            subject.checkAllFor(c -> {
+                    tested.add(c);
+                    return "tested";
+                },
+                checkResultFor(ONE, is("tested")),
+                checkResultFor(THREE, is("tested"))
                 );
+        });
+        assertThat(tested, contains(ONE, THREE));
+    }
+
+    @Test
+    public void testCheckAllFor_MissingCase_ButCorrectNumberOfTests_ReportsMissingCases() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
+
+        Error e = assertThrows(AssertionError.class, () -> {
+            subject.checkAllFor(Case::name,
+                    checkResultFor(ONE, is("ONE")),
+                    checkResultFor(ONE, is("ONE")),
+                    checkResultFor(ONE, is("ONE"))
+                    );
+        });
+        assertThat(e.getMessage(), containsString("No cases missing"));
+        assertThat(e.getMessage(), containsString("Expected: is an empty collection"));
+        assertThat(e.getMessage(), containsString("TWO"));
+        assertThat(e.getMessage(), containsString("THREE"));
+    }
+
+    @Test
+    public void testCheckAllFor_ExtraCases_AreFlagged() {
+        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
+
+        Error e = assertThrows(AssertionError.class, () -> {
+            subject.checkAllFor(Case::name,
+                    checkResultFor(ONE, is("ONE")),
+                    checkResultFor(TWO, is("TWO")),
+                    checkResultFor(THREE, is("THREE")),
+                    checkResultFor(THREE, is("THREE"))
+                    );
+        });
+        assertThat(e.getMessage(), containsString("No duplicate cases"));
+        assertThat(e.getMessage(), containsString("Expected: is an empty collection"));
+        assertThat(e.getMessage(), containsString("THREE"));
     }
 
     @Test
@@ -115,51 +153,46 @@ public class ExhaustiveCaseCheckerTest {
 
         List<Case> tested = new ArrayList<>();
 
-        subject.checkAllFor(c -> {
-                    tested.add(c);
-                    return "tested";
-                },
-                checkResultFor(TWO, is("tested")),
-                checkResultFor(ONE, is("tested")),
-                checkResultFor(ONE, is("tested")),
-                checkResultFor(THREE, is("tested"))
-                );
+        assertThrows(AssertionError.class, () -> {
+            subject.checkAllFor(c -> {
+                        tested.add(c);
+                        return Integer.toString(tested.size());
+                    },
+                    checkResultFor(TWO, is("1")),
+                    checkResultFor(ONE, is("2")),
+                    checkResultFor(THREE, is("3")),
+                    checkResultFor(ONE, is("4")),
+                    checkResultFor(THREE, is("5"))
+                    );
+        });
 
-        assertThat(tested, contains(TWO, ONE, ONE, THREE));
+        assertThat(tested, contains(TWO, ONE, THREE, ONE, THREE));
     }
 
     @Test
-    public void testCheckAllFor_ExtraCases_AreTested_Detail() {
+    public void testCheckAllFor_DuplicateCases_AreEachTested() {
         ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
 
-        Error e = assertThrows(AssertionError.class, () -> {
-            subject.checkAllFor(Case::name,
-                    checkResultFor(ONE, is("ONE")),
-                    checkResultFor(TWO, is("TWO")),
-                    checkResultFor(THREE, is("THREE")),
-                    checkResultFor(THREE, is("FAIL_HERE"))
+        List<Case> tested = new ArrayList<>();
+        List<Integer> expecteds = new ArrayList<>();
+
+        assertThrows(AssertionError.class, () -> {
+            subject.checkAllFor(c -> {
+                        tested.add(c);
+                        int expected = tested.size();
+                        expecteds.add(expected);
+                        return Integer.toString(expected);
+                    },
+                    checkResultFor(ONE, is("1")),
+                    checkResultFor(TWO, is("2")),
+                    checkResultFor(THREE, is("3")),
+                    checkResultFor(THREE, is("4")),
+                    checkResultFor(THREE, is("5"))
                     );
         });
-        assertThat(e.getMessage(), containsString("Checking THREE"));
-        assertThat(e.getMessage(), containsString("Expected: is \"FAIL_HERE\""));
-        assertThat(e.getMessage(), containsString("but: was \"THREE\""));
-    }
 
-    @Test
-    public void testCheckAllFor_SimpleExample_ExtraCases_AreTested_InAnyOrder() {
-        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
-
-        Error e = assertThrows(AssertionError.class, () -> {
-            subject.checkAllFor(Case::name,
-                    checkResultFor(ONE, is("ONE")),
-                    checkResultFor(TWO, is("TWO")),
-                    checkResultFor(THREE, is("FAIL_HERE")),
-                    checkResultFor(THREE, is("THREE"))
-                    );
-        });
-        assertThat(e.getMessage(), containsString("Checking THREE"));
-        assertThat(e.getMessage(), containsString("Expected: is \"FAIL_HERE\""));
-        assertThat(e.getMessage(), containsString("but: was \"THREE\""));
+        assertThat(tested, contains(ONE, TWO, THREE, THREE, THREE));
+        assertThat(expecteds, contains(1, 2, 3, 4, 5));
     }
 
     @Test

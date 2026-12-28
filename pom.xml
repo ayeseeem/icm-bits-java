@@ -84,7 +84,8 @@
       <groupId>org.hamcrest</groupId>
       <artifactId>hamcrest-library</artifactId>
       <version>${hamcrest.version}</version>
-      <scope>test</scope>
+      <!-- not just in test scope -->
+      <!-- - used by ExhaustiveCaseChecker -->
     </dependency>
   </dependencies>
 
