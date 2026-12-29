@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
@@ -126,9 +127,15 @@ public class ExhaustiveCaseChecker<CaseT> {
      * To do this, this function creates a checking function that captures the test
      * case and a matcher for the expected result. This function only needs to be
      * supplied with the transformer function that converts the case to the (actual)
-     * result, so the check can be verified later. The function also returns a
-     * value, which is intended to be the original test case, to allow for more
-     * flexible behaviour, such as capturing
+     * result, so the check can be verified later.
+     * <p>
+     * If you need to capture the actual cases tested, you can do this in the
+     * transformer function. There are several examples in the current unit tests
+     * for this class. The downside of this approach is that it makes the unit test
+     * less clear, in that it makes it harder to easily see the intended transformer
+     * function. For example, instead of a simple method reference like
+     * {@code Case::name}, you need a more complicated function, for example
+     * {@code c -> { tested.add(c); return c.name(); }}
      *
      * @param <CaseT>
      *            the type of item to be tested
@@ -143,13 +150,10 @@ public class ExhaustiveCaseChecker<CaseT> {
      *         particular case, when supplied with a transform function that
      *         converts the test case to the actual result.
      */
-    public static <CaseT, R> Function<BiConsumer<CaseT, Matcher<? super R>>, CaseT> checkResultFor(
+    public static <CaseT, R> Consumer<BiConsumer<CaseT, Matcher<? super R>>> checkResultFor(
             CaseT testCase, Matcher<? super R> matcher) {
 
-        return f -> {
-            f.accept(testCase, matcher);
-            return testCase;
-        };
+        return f -> f.accept(testCase, matcher);
     }
 
     /**
@@ -176,9 +180,9 @@ public class ExhaustiveCaseChecker<CaseT> {
      */
     @SafeVarargs
     public final <R> void checkAllFor(Function<CaseT, R> actualTransformer,
-            Function<BiConsumer<CaseT, Matcher<? super R>>, CaseT>... checkers) {
+            Consumer<BiConsumer<CaseT, Matcher<? super R>>>... checkers) {
 
-        List<Function<BiConsumer<CaseT, Matcher<? super R>>, CaseT>> checkersList = Arrays.asList(checkers);
+        List<Consumer<BiConsumer<CaseT, Matcher<? super R>>>> checkersList = Arrays.asList(checkers);
 
         // Capture as list, and use it to test in the right order (before checking set
         // equivalence
@@ -190,7 +194,7 @@ public class ExhaustiveCaseChecker<CaseT> {
             R actualResult = actualTransformer.apply(c);
             assertThat("Checking " + c, actualResult, m);
         };
-        checkersList.forEach(chk -> chk.apply(dotest));
+        checkersList.forEach(chk -> chk.accept(dotest));
 
         // The following tests are designed to report missing or duplicate cases,
         // rather than just reporting that the number of tests don't match.
