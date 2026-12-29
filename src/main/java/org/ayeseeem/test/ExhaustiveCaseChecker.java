@@ -67,26 +67,6 @@ public class ExhaustiveCaseChecker<CaseT> {
     }
 
     /**
-     * Creates a checker for all cases of an enum. This simplifies the code: instead
-     * of using the general set version and writing something like
-     * {@code new ExhaustiveCaseChecker<>(EnumSet.allOf(Case.class))}, you can just
-     * write {@code new ExhaustiveCaseChecker<>(Case.class)}. However, even clearer
-     * is using {@code ExhaustiveCaseChecker.forEnum(Case.class)}, which explicitly
-     * explains that it is for an enum.
-     *
-     * @param <E>
-     *            The enum type
-     * @param enumType
-     *            the enum's class
-     * @see #forEnum(Class)
-     */
-    @SuppressWarnings("unchecked")
-    public <E extends Enum<E>> ExhaustiveCaseChecker(Class<E> enumType) {
-        EnumSet<E> s = EnumSet.allOf(enumType);
-        this.cases = (Set<CaseT>) s;
-    }
-
-    /**
      * Check all cases by applying the invariant test to all of them. The test is
      * expected to return true. It does not give a particularly good diagnostic, but
      * it should explain which case fails - it will fail on the first test that does

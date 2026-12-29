@@ -63,17 +63,6 @@ public class ExhaustiveCaseCheckerExamplesTest {
     }
 
     @Test
-    public void testCheckAll_SimpleExample_UsingAlternativeEnumConstructor() {
-        ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(Case.class);
-
-        subject.checkAllFor(Case::name,
-                checkResultFor(ONE, is("ONE")),
-                checkResultFor(TWO, is("TWO")),
-                checkResultFor(THREE, is("THREE"))
-                );
-    }
-
-    @Test
     public void testCheckAll_SimpleExample_UsingStaticFactoryMethodForEnum() {
         ExhaustiveCaseChecker<Case> subject = ExhaustiveCaseChecker.forEnum(Case.class);
 
