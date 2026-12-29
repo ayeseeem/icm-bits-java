@@ -69,6 +69,7 @@ public class ExhaustiveCaseCheckerTest {
 
         subject.checkAllFor(c -> {
                     tested.add(c);
+
                     return "tested";
                 },
                 checkResultFor(TWO, is("tested")),
@@ -104,6 +105,7 @@ public class ExhaustiveCaseCheckerTest {
         assertThrows(AssertionError.class, () -> {
             subject.checkAllFor(c -> {
                     tested.add(c);
+
                     return "tested";
                 },
                 checkResultFor(ONE, is("tested")),
@@ -156,13 +158,14 @@ public class ExhaustiveCaseCheckerTest {
         assertThrows(AssertionError.class, () -> {
             subject.checkAllFor(c -> {
                         tested.add(c);
-                        return Integer.toString(tested.size());
+
+                        return c.name();
                     },
-                    checkResultFor(TWO, is("1")),
-                    checkResultFor(ONE, is("2")),
-                    checkResultFor(THREE, is("3")),
-                    checkResultFor(ONE, is("4")),
-                    checkResultFor(THREE, is("5"))
+                    checkResultFor(TWO, is("TWO")),
+                    checkResultFor(ONE, is("ONE")),
+                    checkResultFor(THREE, is("THREE")),
+                    checkResultFor(ONE, is("ONE")),
+                    checkResultFor(THREE, is("THREE"))
                     );
         });
 
@@ -170,7 +173,7 @@ public class ExhaustiveCaseCheckerTest {
     }
 
     @Test
-    public void testCheckAllFor_DuplicateCases_AreEachTested() {
+    public void testCheckAllFor_DuplicateCases_AreIsTested() {
         ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
 
         List<Case> tested = new ArrayList<>();
@@ -179,15 +182,19 @@ public class ExhaustiveCaseCheckerTest {
         assertThrows(AssertionError.class, () -> {
             subject.checkAllFor(c -> {
                         tested.add(c);
+
+                        // Expect different answers each time, to confirm that
+                        // every check is executed, rather than for example the
+                        // first check for THREE being checked multiple times.
                         int expected = tested.size();
                         expecteds.add(expected);
-                        return Integer.toString(expected);
+                        return expected;
                     },
-                    checkResultFor(ONE, is("1")),
-                    checkResultFor(TWO, is("2")),
-                    checkResultFor(THREE, is("3")),
-                    checkResultFor(THREE, is("4")),
-                    checkResultFor(THREE, is("5"))
+                    checkResultFor(ONE, is(1)),
+                    checkResultFor(TWO, is(2)),
+                    checkResultFor(THREE, is(3)),
+                    checkResultFor(THREE, is(4)),
+                    checkResultFor(THREE, is(5))
                     );
         });
 
