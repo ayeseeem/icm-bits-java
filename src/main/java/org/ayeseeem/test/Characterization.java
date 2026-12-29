@@ -105,4 +105,16 @@ public @interface Characterization {
      */
     String reason() default "";
 
+    /**
+     * Named argument for referencing multiple issues/bugs using a String array,
+     * for example
+     *
+     * <pre>
+     * &#64;Characterization(issues = { "BUG-001", "BUG-002" })
+     * </pre>
+     *
+     * @return the issues
+     */
+    String[] issues() default {};
+
 }

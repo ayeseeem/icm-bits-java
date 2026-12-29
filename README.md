@@ -219,6 +219,10 @@ So `@Characterization("Some reason")` is short for
 If you like, you can use `reason` instead of `value`, like this:
 `@Characterization(reason = "Some reason")`
 
+You can also reference multiple issues using the `issues` attribute,
+like this:
+`@Characterization(issues = { "BUG-001", "BUG-002" })`
+
 See
 [`Characterization.java`](src/main/java/org/ayeseeem/test/Characterization.java)
 for more details.

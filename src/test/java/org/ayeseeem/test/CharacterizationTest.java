@@ -81,6 +81,11 @@ public class CharacterizationTest {
         final class AnnnotationWithValueSpecifiedExplicitlyUsingBetterName {
             // empty class for testing
         }
+
+        @Characterization(issues = { "BUG-001", "BUG-002" })
+        final class AnnnotationWithIssues {
+            // empty class for testing
+        }
     }
 
 
