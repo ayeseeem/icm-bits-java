@@ -265,9 +265,9 @@ to help.
 This allows you to write a test like this:
 
 ```java
-ExhaustiveCaseChecker<Case> subject = ExhaustiveCaseChecker.forEnum(Case.class);
+ExhaustiveCaseChecker<Case> checker = ExhaustiveCaseChecker.forEnum(Case.class);
 
-subject.checkAllFor(Case::name,
+checker.checkAllFor(Case::name,
         checkResultFor(ONE, is("ONE")),
         checkResultFor(TWO, is("TWO")),
         checkResultFor(THREE, is("THREE"))
@@ -290,7 +290,7 @@ If you want to test an arbitrary set (or just some enum values), use the
 general constructor version, like this:
 
 ```java
-ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+ExhaustiveCaseChecker<Case> checker = new ExhaustiveCaseChecker<>(
     setOf(Case.values()));
 ```
 
@@ -306,19 +306,19 @@ The simpler version takes one function and generates the expected case from it.
 For example:
 
 ```java
-ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
+ExhaustiveCaseChecker<Case> checker = new ExhaustiveCaseChecker<>(setOf(Case.values()));
 
-subject.checkInvariantTest(c -> c.name().equals(c.toString()));
+checker.checkInvariantTest(c -> c.name().equals(c.toString()));
 ```
 
 ```java
-ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(setOf(Case.values()));
+ExhaustiveCaseChecker<Case> checker = new ExhaustiveCaseChecker<>(setOf(Case.values()));
 
 // Ensure names match the toString() version
-subject.checkInvariant(Case::name, Case::toString);
+checker.checkInvariant(Case::name, Case::toString);
 
 // Ensure cases can be obtained from upper case strings
-subject.checkInvariant(c -> Case.valueOf(c.name().toUpperCase()));
+checker.checkInvariant(c -> Case.valueOf(c.name().toUpperCase()));
 ```
 
 See [`ExhaustiveCaseCheckerExamplesTest.java`](src/test/java/org/ayeseeem/test/example/ExhaustiveCaseCheckerExamplesTest.java)
