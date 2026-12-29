@@ -265,8 +265,7 @@ to help.
 This allows you to write a test like this:
 
 ```java
-ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
-    setOf(Case.values()));
+ExhaustiveCaseChecker<Case> subject = ExhaustiveCaseChecker.forEnum(Case.class);
 
 subject.checkAllFor(Case::name,
         checkResultFor(ONE, is("ONE")),
@@ -286,6 +285,14 @@ assertThat(THREE.name(), is("THREE"));
 The main advantage in this example is that `ExhaustiveCaseChecker` will
 automatically flag if extra enum cases are added without the tests being
 updated to cover the new case, or if you have missing test cases.
+
+If you want to test an arbitrary set (or just some enum values), use the
+general constructor version, like this:
+
+```java
+ExhaustiveCaseChecker<Case> subject = new ExhaustiveCaseChecker<>(
+    setOf(Case.values()));
+```
 
 If you have some tests that need to apply to every case, there are the helper
 methods `checkInvariantTest` and `checkInvariant`.

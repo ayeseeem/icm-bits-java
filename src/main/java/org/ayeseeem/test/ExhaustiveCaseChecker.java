@@ -36,15 +36,50 @@ public class ExhaustiveCaseChecker<CaseT> {
 
     private final Set<CaseT> cases;
 
+    /**
+     * Creates a checker for an arbitrary set of cases. If you want to check an
+     * enum, use {@link #forEnum(Class)}.
+     *
+     * @param cases
+     *            the cases to check
+     * @see ExhaustiveCaseChecker#forEnum(Class)
+     */
     public ExhaustiveCaseChecker(Set<CaseT> cases) {
         this.cases = cases;
     }
 
+    /**
+     * Convenience method that creates a checker for all cases of an enum. This
+     * simplifies the code: instead of using the general set version and writing
+     * something like
+     * {@code new ExhaustiveCaseChecker<>(EnumSet.allOf(Case.class))}, you can just
+     * write {@code ExhaustiveCaseChecker.forEnum(Case.class)}.
+     *
+     * @param <E>
+     *            The enum type
+     * @param enumType
+     *            the enum's class
+     * @return a checker for every case of the specified enum
+     */
     public static <E extends Enum<E>> ExhaustiveCaseChecker<E> forEnum(Class<E> enumType) {
         EnumSet<E> s = EnumSet.allOf(enumType);
         return new ExhaustiveCaseChecker<>(s);
     }
 
+    /**
+     * Creates a checker for all cases of an enum. This simplifies the code: instead
+     * of using the general set version and writing something like
+     * {@code new ExhaustiveCaseChecker<>(EnumSet.allOf(Case.class))}, you can just
+     * write {@code new ExhaustiveCaseChecker<>(Case.class)}. However, even clearer
+     * is using {@code ExhaustiveCaseChecker.forEnum(Case.class)}, which explicitly
+     * explains that it is for an enum.
+     *
+     * @param <E>
+     *            The enum type
+     * @param enumType
+     *            the enum's class
+     * @see #forEnum(Class)
+     */
     @SuppressWarnings("unchecked")
     public <E extends Enum<E>> ExhaustiveCaseChecker(Class<E> enumType) {
         EnumSet<E> s = EnumSet.allOf(enumType);
