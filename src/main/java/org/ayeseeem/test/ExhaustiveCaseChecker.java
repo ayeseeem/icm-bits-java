@@ -10,7 +10,7 @@ import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.BiFunction;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
@@ -143,11 +143,11 @@ public class ExhaustiveCaseChecker<CaseT> {
      *         particular case, when supplied with a transform function that
      *         converts the test case to the actual result.
      */
-    public static <CaseT, R> Function<BiFunction<CaseT, Matcher<? super R>, CaseT>, CaseT> checkResultFor(
+    public static <CaseT, R> Function<BiConsumer<CaseT, Matcher<? super R>>, CaseT> checkResultFor(
             CaseT testCase, Matcher<? super R> matcher) {
 
         return f -> {
-            f.apply(testCase, matcher);
+            f.accept(testCase, matcher);
             return testCase;
         };
     }
@@ -176,20 +176,19 @@ public class ExhaustiveCaseChecker<CaseT> {
      */
     @SafeVarargs
     public final <R> void checkAllFor(Function<CaseT, R> actualTransformer,
-            Function<BiFunction<CaseT, Matcher<? super R>, CaseT>, CaseT>... checkers) {
+            Function<BiConsumer<CaseT, Matcher<? super R>>, CaseT>... checkers) {
 
-        List<Function<BiFunction<CaseT, Matcher<? super R>, CaseT>, CaseT>> checkersList = Arrays.asList(checkers);
+        List<Function<BiConsumer<CaseT, Matcher<? super R>>, CaseT>> checkersList = Arrays.asList(checkers);
 
         // Capture as list, and use it to test in the right order (before checking set
         // equivalence
         List<CaseT> caught = new ArrayList<>();
 
-        BiFunction<CaseT, Matcher<? super R>, CaseT> dotest = (c, m) -> {
+        BiConsumer<CaseT, Matcher<? super R>> dotest = (c, m) -> {
             caught.add(c);
 
             R actualResult = actualTransformer.apply(c);
             assertThat("Checking " + c, actualResult, m);
-            return c;
         };
         checkersList.forEach(chk -> chk.apply(dotest));
 
