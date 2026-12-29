@@ -76,6 +76,11 @@ public class CharacterizationTest {
         final class AnnnotationWithValueSpecifiedExplicitly {
             // empty class for testing
         }
+
+        @Characterization(reason = "Example reason")
+        final class AnnnotationWithValueSpecifiedExplicitlyUsingBetterName {
+            // empty class for testing
+        }
     }
 
 

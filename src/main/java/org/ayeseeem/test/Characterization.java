@@ -57,7 +57,7 @@ public @interface Characterization {
     /**
      * Optional reason, clarification, or explanation of the test, or of the current
      * behaviour. Currently specified by the {@code value} attribute, so that it
-     * does not need to be specified explicitly, so you can write:
+     * does not need to be specified explicitly, so you can write
      *
      * <pre>
      * &#64;Characterization("Some reason")
@@ -69,7 +69,40 @@ public @interface Characterization {
      * &#64;Characterization(value = "Some reason")
      * </pre>
      *
+     * Note that there is also {@link #reason()}, for a more expressive argument
+     * name than "value"
+     *
      * @return the value/reason
+     *
+     * @see #reason()
      */
     String value() default "";
+
+    /**
+     * Named argument for a reason as described by {@link #value()}, but with a
+     * better name than the generic name {@code value}. So you can write
+     *
+     * <pre>
+     * &#64;Characterization(reason = "Some reason")
+     * </pre>
+     *
+     * instead of
+     *
+     * <pre>
+     * &#64;Characterization(value = "Some reason")
+     * </pre>
+     *
+     * or
+     *
+     * <pre>
+     * &#64;Characterization("Some reason")
+     * </pre>
+     *
+     * Note that there is no built-in synchronisation between {@code value()} and
+     * {@code reason()}, so any processing would have to check them both.
+     *
+     * @return the reason
+     */
+    String reason() default "";
+
 }

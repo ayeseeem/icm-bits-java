@@ -201,7 +201,8 @@ public void testDefaultResponseIsNull() {
 ```
 
 Note that a *reason* can be specified if wanted (using the `value` attribute,
-which does not need to be specified explicitly):
+which does not need to be specified explicitly,
+or using the `reason` attribute):
 
 ```java
 @Characterization("Currently null not empty - don't know why")
@@ -210,6 +211,13 @@ public void testDefaultResponse() {
     assertThat(defaultResponse, is(nullValue()));
 }
 ```
+
+So `@Characterization("Some reason")` is short for
+`@Characterization(value = "Some reason")`, which is more verbose and yet
+`value` is not very expressive.
+
+If you like, you can use `reason` instead of `value`, like this:
+`@Characterization(reason = "Some reason")`
 
 See
 [`Characterization.java`](src/main/java/org/ayeseeem/test/Characterization.java)
