@@ -218,7 +218,7 @@ public class ExhaustiveCaseCheckerTest {
                 setOf(Case.values()));
 
         Error e = assertThrows(AssertionError.class, () -> {
-            // TODO: ICM 2026-12-22: It's set-based, so cannot currently rely on test order. Probably better to be repeatable ("natural" order, whatever that means for an enum)?
+            // Forces an error on testing case TWO
             subject.checkInvariantTest(c -> c.name().equals(c.toString() + (c == TWO ? "WRONG" : "")));
         });
         assertThat(e.getMessage(), containsString("Checking TWO"));
@@ -241,7 +241,7 @@ public class ExhaustiveCaseCheckerTest {
                 setOf(Case.values()));
 
         Error e = assertThrows(AssertionError.class, () -> {
-            // TODO: ICM 2026-12-22: It's set-based, so cannot currently rely on test order. Probably better to be repeatable ("natural" order, whatever that means for an enum)?
+            // Forces an error on testing case TWO
             subject.checkInvariant(c -> Case.values()[c.ordinal() + (c == TWO ? 1 : 0)]);
         });
         assertThat(e.getMessage(), containsString("Expected: is <THREE>"));
@@ -268,7 +268,7 @@ public class ExhaustiveCaseCheckerTest {
                 setOf(Case.values()));
 
         Error e = assertThrows(AssertionError.class, () -> {
-            // TODO: ICM 2026-12-22: It's set-based, so cannot currently rely on test order. Probably better to be repeatable ("natural" order, whatever that means for an enum)?
+            // Forces an error on testing case TWO
             subject.checkInvariant(Case::name, c -> c.toString() + (c == TWO ? "WRONG" : ""));
         });
         assertThat(e.getMessage(), containsString("Checking TWO"));
