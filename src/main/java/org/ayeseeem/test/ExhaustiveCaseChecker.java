@@ -34,16 +34,6 @@ import org.hamcrest.MatcherAssert;
  */
 public class ExhaustiveCaseChecker<CaseT> {
 
-    @FunctionalInterface
-    public interface ExhaustiveCaseCheck {
-        void test();
-    }
-
-    @FunctionalInterface
-    public interface ExhaustiveCaseAssertion<CaseT> {
-        void test(CaseT actual, Matcher<? super CaseT> matcher);
-    }
-
     private final Set<CaseT> cases;
 
     public ExhaustiveCaseChecker(Set<CaseT> cases) {
