@@ -104,10 +104,10 @@ public class ExhaustiveCaseChecker<CaseT> {
      *            generates the expected result for the case. Does not have to use
      *            the case to generate the result, but it is available in case it is
      *            needed.
-     * @param <T>
+     * @param <R>
      *            the type of the result for comparison
      */
-    public <T> void checkInvariant(Function<CaseT, T> actualTransformer, Function<CaseT, T> expectedGenerator) {
+    public <R> void checkInvariant(Function<CaseT, R> actualTransformer, Function<CaseT, R> expectedGenerator) {
         cases.forEach(c -> assertThat("Checking " + c, actualTransformer.apply(c), is(expectedGenerator.apply(c))));
     }
 
