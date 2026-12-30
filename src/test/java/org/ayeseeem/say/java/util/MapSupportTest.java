@@ -1,6 +1,7 @@
 package org.ayeseeem.say.java.util;
 
 import static org.ayeseeem.say.java.util.DummyValue.dummy;
+import static org.ayeseeem.say.java.util.ListSupport.emptyList;
 import static org.ayeseeem.say.java.util.MapSupport.alwaysEmptyMap;
 import static org.ayeseeem.say.java.util.MapSupport.emptyMap;
 import static org.ayeseeem.say.java.util.MapSupport.initiallyEmptyMap;
@@ -17,6 +18,7 @@ import java.util.AbstractMap.SimpleEntry;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.SortedMap;
@@ -37,15 +39,15 @@ public class MapSupportTest {
         assertThat(emptyMap.entrySet(), is(empty()));
     }
 
-    @Test
-    public void testEmptyMap_Modifiability_Matches_Simple_HashMap() {
-        Map<Integer, String> defaultMap = new HashMap<>();
-        try {
-            defaultMap.put(123, "abc");
-        } catch (UnsupportedOperationException possible) {
-            // might be unmodifiable
-        }
+    @Test(expected = UnsupportedOperationException.class)
+    public void testEmpty_CreatesStructurallyUnmodifiableMap_CannotAddElement() {
+        Map<Object, Object> emptyMap = emptyMap();
 
+        emptyMap.put(123, "abc");
+    }
+
+    @Test
+    public void testEmptyMap_Modifiability_Matches_EmptyList() {
         Map<Integer, String> emptyMap = emptyMap();
         try {
             emptyMap.put(123, "abc");
@@ -53,7 +55,14 @@ public class MapSupportTest {
             // might be unmodifiable
         }
 
-        assertThat(defaultMap, is(emptyMap));
+        List<Integer> emptyList = emptyList();
+        try {
+            emptyList.add(123);
+        } catch (UnsupportedOperationException possible) {
+            // might be unmodifiable
+        }
+
+        assertThat(emptyMap.size(), is(emptyList.size()));
     }
 
     @Test

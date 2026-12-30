@@ -13,9 +13,10 @@ import java.util.TreeMap;
 public class MapSupport {
 
     /**
-     * Creates an empty, modifiable {@link Map} in a more expressive way than using
+     * Creates an empty, unmodifiable {@link Map} in a more expressive way than using
      * a constructor or one of the more specific static methods such as
-     * {@link #keySortedMap()}.
+     * {@link #keySortedMap()}. If modifiability is significant, consider
+     * {@link #initiallyEmptyMap()} or {@link #alwaysEmptyMap()}.
      * <p>
      * The precise type of the created map is deliberately not specified, and should
      * be considered implementation-dependent and subject to change.
@@ -24,13 +25,13 @@ public class MapSupport {
      *            key type
      * @param <ValueT>
      *            value type
-     * @return a new, modifiable {@code Map}
+     * @return an empty map
      *
      * @see #initiallyEmptyMap()
      * @see #alwaysEmptyMap()
      */
     public static <KeyT, ValueT> Map<KeyT, ValueT> emptyMap() {
-        return initiallyEmptyMap();
+        return alwaysEmptyMap();
     }
 
     /**
