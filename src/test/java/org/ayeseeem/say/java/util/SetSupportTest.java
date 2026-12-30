@@ -114,7 +114,7 @@ public class SetSupportTest {
 
    @Test
     public void testEmptySet_Modifiability_Matches_Simple_SetOf() {
-        Set<String> defaultSet= setOf();
+        Set<String> defaultSet = setOf();
         try {
             defaultSet.add("a");
         } catch (UnsupportedOperationException possible) {
