@@ -280,32 +280,32 @@ public class SetSupportTest {
 
     @Test
     public void testInsertionOrderedSetOf() {
-        Set<Integer> result = insertionOrderedSetOf(9, 1, 5);
-        result.add(8);
-        result.add(2);
-        result.add(4);
+        Set<Integer> set = insertionOrderedSetOf(9, 1, 5);
+        set.add(8);
+        set.add(2);
+        set.add(4);
 
-        assertThat(result, containsInAnyOrder(9, 1, 5, 8, 2, 4));
+        assertThat(set, containsInAnyOrder(9, 1, 5, 8, 2, 4));
     }
 
     @Test
     public void testInsertionOrderedSetOf_ItemsAreInConstructionThenInsertionOrder() {
-        Set<Integer> result = insertionOrderedSetOf(9, 1, 5);
-        result.add(8);
-        result.add(2);
-        result.add(4);
+        Set<Integer> set = insertionOrderedSetOf(9, 1, 5);
+        set.add(8);
+        set.add(2);
+        set.add(4);
 
-        assertThat(result, contains(9, 1, 5, 8, 2, 4));
+        assertThat(set, contains(9, 1, 5, 8, 2, 4));
     }
 
     @Test
     public void testInsertionOrderedSetOf_ItemsIterateInOrder() {
-        Set<Integer> result = insertionOrderedSetOf(9, 1, 5);
-        result.add(8);
-        result.add(2);
-        result.add(4);
+        Set<Integer> set = insertionOrderedSetOf(9, 1, 5);
+        set.add(8);
+        set.add(2);
+        set.add(4);
 
-        Iterator<Integer> iterator = result.iterator();
+        Iterator<Integer> iterator = set.iterator();
         assertThat(iterator.next(), is(9));
         assertThat(iterator.next(), is(1));
         assertThat(iterator.next(), is(5));
@@ -316,16 +316,16 @@ public class SetSupportTest {
 
     @Test
     public void testInsertionOrderedSetOf_ItemsAreInConstructionOrder() {
-        Set<Integer> result = insertionOrderedSetOf(9, 1, 5);
+        Set<Integer> set = insertionOrderedSetOf(9, 1, 5);
 
-        assertThat(result, contains(9, 1, 5));
+        assertThat(set, contains(9, 1, 5));
     }
 
     @Test
     public void testInsertionOrderedSetOf_ItemsIterateInConstructionOrder() {
-        Set<Integer> result = insertionOrderedSetOf(9, 1, 5);
+        Set<Integer> set = insertionOrderedSetOf(9, 1, 5);
 
-        Iterator<Integer> iterator = result.iterator();
+        Iterator<Integer> iterator = set.iterator();
         assertThat(iterator.next(), is(9));
         assertThat(iterator.next(), is(1));
         assertThat(iterator.next(), is(5));
@@ -333,49 +333,49 @@ public class SetSupportTest {
 
     @Test
     public void testInsertionOrderedSetOf_ItemsAreInInsertionOrder() {
-        Set<Integer> result = insertionOrderedSetOf();
-        result.add(9);
-        result.add(1);
-        result.add(5);
+        Set<Integer> set = insertionOrderedSetOf();
+        set.add(9);
+        set.add(1);
+        set.add(5);
 
-        assertThat(result, contains(9, 1, 5));
+        assertThat(set, contains(9, 1, 5));
     }
 
     @Characterization
     @Test
     public void testInsertionOrderedSetOf_ItemsAreInInitialInsertionOrder() {
-        Set<Integer> result = insertionOrderedSetOf();
-        result.add(9);
-        result.add(1);
-        result.add(5);
+        Set<Integer> set = insertionOrderedSetOf();
+        set.add(9);
+        set.add(1);
+        set.add(5);
 
         // Add only adds if item not present, so these should have no effect:
-        result.add(5);
-        result.add(1);
-        result.add(9);
+        set.add(5);
+        set.add(1);
+        set.add(9);
 
-        assertThat(result, containsInAnyOrder(9, 1, 5));
-        assertThat(result, contains(9, 1, 5));
+        assertThat(set, containsInAnyOrder(9, 1, 5));
+        assertThat(set, contains(9, 1, 5));
     }
 
     @Test
     public void testInsertionOrderedSetOf_ItemsAreInInsertionOrder_DifferentTypes() {
-        Set<String> result = insertionOrderedSetOf();
-        result.add("9");
-        result.add("1");
-        result.add("5");
+        Set<String> set = insertionOrderedSetOf();
+        set.add("9");
+        set.add("1");
+        set.add("5");
 
-        assertThat(result, contains("9", "1", "5"));
+        assertThat(set, contains("9", "1", "5"));
     }
 
     @Test
     public void testInsertionOrderedSetOf_ItemsIterateInInsertionOrder() {
-        Set<Integer> result = insertionOrderedSetOf();
-        result.add(9);
-        result.add(1);
-        result.add(5);
+        Set<Integer> set = insertionOrderedSetOf();
+        set.add(9);
+        set.add(1);
+        set.add(5);
 
-        Iterator<Integer> iterator = result.iterator();
+        Iterator<Integer> iterator = set.iterator();
         assertThat(iterator.next(), is(9));
         assertThat(iterator.next(), is(1));
         assertThat(iterator.next(), is(5));
@@ -383,9 +383,9 @@ public class SetSupportTest {
 
     @Test
     public void testInsertionOrderedSetOf_CanBeEmpty() {
-        Set<Integer> result = insertionOrderedSetOf();
+        Set<Integer> set = insertionOrderedSetOf();
 
-        assertThat(result.isEmpty(), is(true));
+        assertThat(set.isEmpty(), is(true));
     }
 
     @Characterization
@@ -409,21 +409,21 @@ public class SetSupportTest {
 
     @Test
     public void testInsertionOrderedSetOf_ImplementationDetails() {
-        Set<Integer> result = insertionOrderedSetOf();
+        Set<Integer> set = insertionOrderedSetOf();
 
-        assertThat(result, is(instanceOf(HashSet.class)));
-        assertThat(result, is(instanceOf(LinkedHashSet.class)));
+        assertThat(set, is(instanceOf(HashSet.class)));
+        assertThat(set, is(instanceOf(LinkedHashSet.class)));
     }
 
     @Test
     public void testInsertionOrderedSet_ItemsAreInInitialInsertionOrder() {
-        Set<Integer> result = insertionOrderedSet();
-        result.add(8);
-        result.add(2);
-        result.add(8);
-        result.add(4);
+        Set<Integer> set = insertionOrderedSet();
+        set.add(8);
+        set.add(2);
+        set.add(8);
+        set.add(4);
 
-        assertThat(result, contains(8, 2, 4));
+        assertThat(set, contains(8, 2, 4));
     }
 
     @Test

@@ -114,43 +114,43 @@ public class MapSupportTest {
 
     @Test
     public void testKeySortedMap_KeysAreSorted() {
-        Map<Integer, String> result = keySortedMap();
-        result.put(9, "some string");
-        result.put(1, "some string");
-        result.put(5, "some string");
+        Map<Integer, String> map = keySortedMap();
+        map.put(9, "some string");
+        map.put(1, "some string");
+        map.put(5, "some string");
 
-        assertThat(result.keySet(), contains(1, 5, 9));
+        assertThat(map.keySet(), contains(1, 5, 9));
     }
 
     @Test
     public void testKeySortedMap_KeysAreSorted_DifferentTypes() {
-        Map<String, Integer> result = keySortedMap();
-        result.put("9", 12345);
-        result.put("1", 12345);
-        result.put("5", 12345);
+        Map<String, Integer> map = keySortedMap();
+        map.put("9", 12345);
+        map.put("1", 12345);
+        map.put("5", 12345);
 
-        assertThat(result.keySet(), contains("1", "5", "9"));
+        assertThat(map.keySet(), contains("1", "5", "9"));
     }
 
     @Test
     public void testKeySortedMap_KeysAreSorted_NotCoincidentallySortedByValue() {
-        Map<Integer, String> result = keySortedMap();
-        result.put(9, "some differently unsorted string aaa");
-        result.put(3, "some differently unsorted string bbb");
-        result.put(1, "some differently unsorted string zzz");
-        result.put(7, "some differently unsorted string yyy");
+        Map<Integer, String> map = keySortedMap();
+        map.put(9, "some differently unsorted string aaa");
+        map.put(3, "some differently unsorted string bbb");
+        map.put(1, "some differently unsorted string zzz");
+        map.put(7, "some differently unsorted string yyy");
 
-        assertThat(result.keySet(), contains(1, 3, 7, 9));
+        assertThat(map.keySet(), contains(1, 3, 7, 9));
     }
 
     @Test
     public void testKeySortedMap_KeysIterateInOrder() {
-        Map<Integer, String> result = keySortedMap();
-        result.put(9, "some string");
-        result.put(1, "some string");
-        result.put(5, "some string");
+        Map<Integer, String> map = keySortedMap();
+        map.put(9, "some string");
+        map.put(1, "some string");
+        map.put(5, "some string");
 
-        Iterator<Integer> keysIterator = result.keySet().iterator();
+        Iterator<Integer> keysIterator = map.keySet().iterator();
         assertThat(keysIterator.next(), is(1));
         assertThat(keysIterator.next(), is(5));
         assertThat(keysIterator.next(), is(9));
@@ -158,12 +158,12 @@ public class MapSupportTest {
 
     @Test
     public void testKeySortedMap_EntriesAreSortedByKey() {
-        Map<Integer, String> result = keySortedMap();
-        result.put(9, "some string");
-        result.put(1, "some string");
-        result.put(5, "some string");
+        Map<Integer, String> map = keySortedMap();
+        map.put(9, "some string");
+        map.put(1, "some string");
+        map.put(5, "some string");
 
-        Iterator<Entry<Integer, String>> entriesIterator = result.entrySet().iterator();
+        Iterator<Entry<Integer, String>> entriesIterator = map.entrySet().iterator();
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(1, "some string")));
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(5, "some string")));
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(9, "some string")));
@@ -171,13 +171,13 @@ public class MapSupportTest {
 
     @Test
     public void testKeySortedMap_EntriesAreSortedByKey_NotCoincidentallySortedByValue() {
-        Map<Integer, String> result = keySortedMap();
-        result.put(9, "some differently unsorted string aaa");
-        result.put(3, "some differently unsorted string bbb");
-        result.put(1, "some differently unsorted string zzz");
-        result.put(7, "some differently unsorted string yyy");
+        Map<Integer, String> map = keySortedMap();
+        map.put(9, "some differently unsorted string aaa");
+        map.put(3, "some differently unsorted string bbb");
+        map.put(1, "some differently unsorted string zzz");
+        map.put(7, "some differently unsorted string yyy");
 
-        Iterator<Entry<Integer, String>> entriesIterator = result.entrySet().iterator();
+        Iterator<Entry<Integer, String>> entriesIterator = map.entrySet().iterator();
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(1, "some differently unsorted string zzz")));
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(3, "some differently unsorted string bbb")));
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(7, "some differently unsorted string yyy")));
@@ -186,58 +186,58 @@ public class MapSupportTest {
 
     @Test
     public void testKeySortedMap_CanBeEmpty() {
-        Map<Integer, String> result = keySortedMap();
+        Map<Integer, String> map = keySortedMap();
 
-        assertThat(result.isEmpty(), is(true));
+        assertThat(map.isEmpty(), is(true));
     }
 
     @Test
     public void testKeySortedMap_ImplementationDetails() {
-        Map<Integer, String> result = keySortedMap();
+        Map<Integer, String> map = keySortedMap();
 
-        assertThat(result, is(instanceOf(SortedMap.class)));
-        assertThat(result, is(instanceOf(TreeMap.class)));
+        assertThat(map, is(instanceOf(SortedMap.class)));
+        assertThat(map, is(instanceOf(TreeMap.class)));
     }
 
     @Test
     public void testInsertionOrderedMap_KeysAreInInsertionOrder() {
-        Map<Integer, String> result = insertionOrderedMap();
-        result.put(9, "some string");
-        result.put(1, "some string");
-        result.put(5, "some string");
+        Map<Integer, String> map = insertionOrderedMap();
+        map.put(9, "some string");
+        map.put(1, "some string");
+        map.put(5, "some string");
 
-        assertThat(result.keySet(), contains(9, 1, 5));
+        assertThat(map.keySet(), contains(9, 1, 5));
     }
 
     @Test
     public void testInsertionOrderedMap_KeysAreInInsertionOrder_DifferentTypes() {
-        Map<String, Integer> result = insertionOrderedMap();
-        result.put("9", 12345);
-        result.put("1", 12345);
-        result.put("5", 12345);
+        Map<String, Integer> map = insertionOrderedMap();
+        map.put("9", 12345);
+        map.put("1", 12345);
+        map.put("5", 12345);
 
-        assertThat(result.keySet(), contains("9", "1", "5"));
+        assertThat(map.keySet(), contains("9", "1", "5"));
     }
 
     @Test
     public void testInsertionOrderedMap_KeysAreInInsertionOrder_NotCoincidentallySortedByValue() {
-        Map<Integer, String> result = insertionOrderedMap();
-        result.put(9, "some differently unsorted string aaa");
-        result.put(3, "some differently unsorted string bbb");
-        result.put(1, "some differently unsorted string zzz");
-        result.put(7, "some differently unsorted string yyy");
+        Map<Integer, String> map = insertionOrderedMap();
+        map.put(9, "some differently unsorted string aaa");
+        map.put(3, "some differently unsorted string bbb");
+        map.put(1, "some differently unsorted string zzz");
+        map.put(7, "some differently unsorted string yyy");
 
-        assertThat(result.keySet(), contains(9, 3, 1, 7));
+        assertThat(map.keySet(), contains(9, 3, 1, 7));
     }
 
     @Test
     public void testInsertionOrderedMap_KeysIterateInInsertionOrder() {
-        Map<Integer, String> result = insertionOrderedMap();
-        result.put(9, "some string");
-        result.put(1, "some string");
-        result.put(5, "some string");
+        Map<Integer, String> map = insertionOrderedMap();
+        map.put(9, "some string");
+        map.put(1, "some string");
+        map.put(5, "some string");
 
-        Iterator<Integer> keysIterator = result.keySet().iterator();
+        Iterator<Integer> keysIterator = map.keySet().iterator();
         assertThat(keysIterator.next(), is(9));
         assertThat(keysIterator.next(), is(1));
         assertThat(keysIterator.next(), is(5));
@@ -245,12 +245,12 @@ public class MapSupportTest {
 
     @Test
     public void testInsertionOrderedMap_EntriesAreInInsertionOrder() {
-        Map<Integer, String> result = insertionOrderedMap();
-        result.put(9, "some string");
-        result.put(1, "some string");
-        result.put(5, "some string");
+        Map<Integer, String> map = insertionOrderedMap();
+        map.put(9, "some string");
+        map.put(1, "some string");
+        map.put(5, "some string");
 
-        Iterator<Entry<Integer, String>> entriesIterator = result.entrySet().iterator();
+        Iterator<Entry<Integer, String>> entriesIterator = map.entrySet().iterator();
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(9, "some string")));
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(1, "some string")));
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(5, "some string")));
@@ -258,13 +258,13 @@ public class MapSupportTest {
 
     @Test
     public void testInsertionOrderedMap_EntriesAreInInsertionOrder_NotCoincidentallySortedByValue() {
-        Map<Integer, String> result = insertionOrderedMap();
-        result.put(9, "some differently unsorted string aaa");
-        result.put(3, "some differently unsorted string bbb");
-        result.put(1, "some differently unsorted string zzz");
-        result.put(7, "some differently unsorted string yyy");
+        Map<Integer, String> map = insertionOrderedMap();
+        map.put(9, "some differently unsorted string aaa");
+        map.put(3, "some differently unsorted string bbb");
+        map.put(1, "some differently unsorted string zzz");
+        map.put(7, "some differently unsorted string yyy");
 
-        Iterator<Entry<Integer, String>> entriesIterator = result.entrySet().iterator();
+        Iterator<Entry<Integer, String>> entriesIterator = map.entrySet().iterator();
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(9, "some differently unsorted string aaa")));
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(3, "some differently unsorted string bbb")));
         assertThat(entriesIterator.next(), is(new SimpleEntry<>(1, "some differently unsorted string zzz")));
@@ -273,17 +273,17 @@ public class MapSupportTest {
 
     @Test
     public void testInsertionOrderedMap_CanBeEmpty() {
-        Map<Integer, String> result = insertionOrderedMap();
+        Map<Integer, String> map = insertionOrderedMap();
 
-        assertThat(result.isEmpty(), is(true));
+        assertThat(map.isEmpty(), is(true));
     }
 
     @Test
     public void testInsertionOrderedMap_ImplementationDetails() {
-        Map<Integer, String> result = insertionOrderedMap();
+        Map<Integer, String> map = insertionOrderedMap();
 
-        assertThat(result, is(instanceOf(HashMap.class)));
-        assertThat(result, is(instanceOf(LinkedHashMap.class)));
+        assertThat(map, is(instanceOf(HashMap.class)));
+        assertThat(map, is(instanceOf(LinkedHashMap.class)));
     }
 
 }
