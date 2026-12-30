@@ -416,14 +416,14 @@ public class SetSupportTest {
     }
 
     @Test
-    public void testInsertionOrderedSet() {
+    public void testInsertionOrderedSet_ItemsAreInInitialInsertionOrder() {
         Set<Integer> result = insertionOrderedSet();
         result.add(8);
         result.add(2);
         result.add(8);
         result.add(4);
 
-        assertThat(result, containsInAnyOrder(8, 2, 4));
+        assertThat(result, contains(8, 2, 4));
     }
 
     @Test
