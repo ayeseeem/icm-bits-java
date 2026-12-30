@@ -23,7 +23,8 @@ public class SetSupport {
      * @param <T>
      *            member type
      * @param members
-     *            the members of the set, can be empty
+     *            the members of the set, can be empty, but in that case, perhaps
+     *            prefer {@link #emptySet()}
      * @return a new, unmodifiable {@code Set}
      *
      * @see #unmodifiableSetOf(Object...)
@@ -63,9 +64,11 @@ public class SetSupport {
      * @param <T>
      *            member type
      * @param members
-     *            the members of the set, can be empty
+     *            the members of the set, can be empty, but in that case, perhaps
+     *            prefer {@link #modifiableSet()}
      * @return a new, modifiable {@code Set}
      *
+     * @see #modifiableSet()
      * @see #unmodifiableSetOf(Object...)
      * @see #initiallyEmptySet()
      */
@@ -79,12 +82,32 @@ public class SetSupport {
     /**
      * Creates an empty, modifiable {@link Set} in a more expressive way than using
      * {@code modifiableSetOf()} ({@link #modifiableSetOf(Object...)} with no
-     * arguments).
+     * arguments). This convenience method is an alternative to the equivalent
+     * {@link #initiallyEmptySet()}.
      *
      * @param <T>
      *            member type
      * @return a new, modifiable {@code Set}
      *
+     * @see #initiallyEmptySet()
+     * @see #modifiableSetOf(Object...)
+     * @see #alwaysEmptySet()
+     */
+    public static <T> Set<T> modifiableSet() {
+        return modifiableSetOf();
+    }
+
+    /**
+     * Creates an empty, modifiable {@link Set} in a more expressive way than using
+     * {@code modifiableSetOf()} ({@link #modifiableSetOf(Object...)} with no
+     * arguments). This convenience method is an alternative to the equivalent
+     * {@link #modifiableSet()}.
+     *
+     * @param <T>
+     *            member type
+     * @return a new, modifiable {@code Set}
+     *
+     * @see #modifiableSet()
      * @see #modifiableSetOf(Object...)
      * @see #alwaysEmptySet()
      */

@@ -7,6 +7,7 @@ import static org.ayeseeem.say.java.util.SetSupport.emptySet;
 import static org.ayeseeem.say.java.util.SetSupport.initiallyEmptySet;
 import static org.ayeseeem.say.java.util.SetSupport.insertionOrderedSet;
 import static org.ayeseeem.say.java.util.SetSupport.insertionOrderedSetOf;
+import static org.ayeseeem.say.java.util.SetSupport.modifiableSet;
 import static org.ayeseeem.say.java.util.SetSupport.modifiableSetOf;
 import static org.ayeseeem.say.java.util.SetSupport.setOf;
 import static org.ayeseeem.say.java.util.SetSupport.unmodifiableSetOf;
@@ -183,6 +184,20 @@ public class SetSupportTest {
     }
 
     @Test
+    public void testModifiableSet_CreatesEmptySet() {
+        assertThat(modifiableSet(), is(empty()));
+    }
+
+    @Test
+    public void testModifiableSet_CreatesStructurallyModifiableSet() {
+        Set<String> set = modifiableSet();
+        set.add("a");
+        set.add("b");
+
+        assertThat(set, containsInAnyOrder("a", "b"));
+    }
+
+    @Test
     public void testInitiallyEmptySet() {
         assertThat(initiallyEmptySet(), is(empty()));
     }
@@ -193,7 +208,7 @@ public class SetSupportTest {
 
         set.add("a");
         set.add("b");
-        assertThat(set, contains("a", "b"));
+        assertThat(set, containsInAnyOrder("a", "b"));
     }
 
     @Test

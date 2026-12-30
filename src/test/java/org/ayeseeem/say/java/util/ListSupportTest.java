@@ -7,6 +7,7 @@ import static org.ayeseeem.say.java.util.ListSupport.firstOf;
 import static org.ayeseeem.say.java.util.ListSupport.initiallyEmptyList;
 import static org.ayeseeem.say.java.util.ListSupport.lastOf;
 import static org.ayeseeem.say.java.util.ListSupport.listOf;
+import static org.ayeseeem.say.java.util.ListSupport.modifiableList;
 import static org.ayeseeem.say.java.util.ListSupport.modifiableListOf;
 import static org.ayeseeem.say.java.util.ListSupport.unmodifiableListOf;
 import static org.ayeseeem.say.java.util.SetSupport.setOf;
@@ -217,6 +218,20 @@ public class ListSupportTest {
         List<String> list = modifiableListOf("a", "b");
         list.set(0, "new entry");
         assertThat(list, contains("new entry", "b"));
+    }
+
+    @Test
+    public void testModifiableList_CreatesEmptyList() {
+        assertThat(modifiableList(), is(empty()));
+    }
+
+    @Test
+    public void testModifiableList_CreatesStructurallyModifiableList() {
+        List<String> list = modifiableList();
+
+        list.add("a");
+        list.add("b");
+        assertThat(list, contains("a", "b"));
     }
 
     @Test

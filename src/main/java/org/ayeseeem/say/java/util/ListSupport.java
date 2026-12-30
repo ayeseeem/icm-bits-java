@@ -25,7 +25,8 @@ public class ListSupport {
      * @param <T>
      *            member type
      * @param members
-     *            the members of the list, can be empty
+     *            the members of the list, can be empty, but in that case, perhaps
+     *            prefer {@link #emptyList()}
      * @return a new, unmodifiable {@code List}
      *
      * @see #unmodifiableListOf(Object...)
@@ -65,9 +66,11 @@ public class ListSupport {
      * @param <T>
      *            member type
      * @param members
-     *            the members of the list, can be empty
+     *            the members of the list, can be empty, but in that case, perhaps
+     *            prefer {@link #modifiableList()}
      * @return a new, modifiable {@code List}
      *
+     * @see #modifiableList()
      * @see #unmodifiableListOf(Object...)
      * @see #initiallyEmptyList()
      */
@@ -79,12 +82,32 @@ public class ListSupport {
     /**
      * Creates an empty, modifiable {@link List} in a more expressive way than using
      * {@code modifiableListOf()} ({@link #modifiableListOf(Object...)} with no
-     * arguments).
+     * arguments). This convenience method is an alternative to the equivalent
+     * {@link #initiallyEmptyList()}.
      *
      * @param <T>
      *            member type
      * @return a new, modifiable {@code List}
      *
+     * @see #initiallyEmptyList()
+     * @see #modifiableListOf(Object...)
+     * @see #alwaysEmptyList()
+     */
+    public static <T> List<T> modifiableList() {
+        return modifiableListOf();
+    }
+
+    /**
+     * Creates an empty, modifiable {@link List} in a more expressive way than using
+     * {@code modifiableListOf()} ({@link #modifiableListOf(Object...)} with no
+     * arguments). This convenience method is an alternative to the equivalent
+     * {@link #modifiableList()}.
+     *
+     * @param <T>
+     *            member type
+     * @return a new, modifiable {@code List}
+     *
+     * @see #modifiableList()
      * @see #modifiableListOf(Object...)
      * @see #alwaysEmptyList()
      */
