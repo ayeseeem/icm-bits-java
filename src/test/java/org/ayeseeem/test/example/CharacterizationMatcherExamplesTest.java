@@ -1,5 +1,6 @@
 package org.ayeseeem.test.example;
 
+import static org.ayeseeem.test.CharacterizationMatcher.currently;
 import static org.ayeseeem.test.CharacterizationMatcher.ideally;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
@@ -14,6 +15,14 @@ import java.util.List;
 import org.junit.Test;
 
 public class CharacterizationMatcherExamplesTest {
+
+    @Test
+    public void testSimplestExamples() {
+        String result = "broken";
+
+        assertThat(result, ideally(is("working")).butCurrently((is("broken"))));
+        assertThat(result, currently(is("broken")).butIdeally((is("working"))));
+    }
 
     @Test
     public void testIdeally_ExampleUsage() {

@@ -233,6 +233,7 @@ for more details.
 Write a characterization test that both shows what the current behaviour is,
 *and* what it *should* be. If the behaviour is ever corrected, the test will
 start failing, highlighting the fix, so you can consider the implications.
+It also detects if the behaviour changes but is still not fixed.
 
 For example, instead of writing
 

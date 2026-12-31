@@ -70,4 +70,24 @@ public class CharacterizationMatcherTest {
                 containsString("but: is \"The odd result\" was \"The conventional result\""));
     }
 
+    @Test
+    public void testDetectsFix() {
+        AssertionError expected = assertThrows(AssertionError.class, () -> {
+            String result = "working";
+            assertThat(result, currently(is("broken")).butIdeally((is("working"))));
+        });
+        assertThat(expected.getMessage(), containsString("Expected: (is \"broken\" and not is \"working\")"));
+        assertThat(expected.getMessage(), containsString("but: is \"broken\" was \"working\""));
+    }
+
+    @Test
+    public void testDetectsBrokenDifferently() {
+        AssertionError expected = assertThrows(AssertionError.class, () -> {
+            String result = "broken in a new way";
+            assertThat(result, currently(is("broken")).butIdeally((is("working"))));
+        });
+        assertThat(expected.getMessage(), containsString("Expected: (is \"broken\" and not is \"working\")"));
+        assertThat(expected.getMessage(), containsString("but: is \"broken\" was \"broken in a new way\""));
+    }
+
 }
